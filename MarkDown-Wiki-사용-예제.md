@@ -14,6 +14,7 @@
 + [[7단계] 이미지(Image) : 이미지 보여주기](#7단계-이미지image--이미지-보여주기)
 + [[8단계] 표(Table) : 표 그리기](#8단계-표table--표-그리기)
 + [[9단계] 수식 입력하기 : 수학, 논문 등에 사용](#9단계-수식-입력하기--수학-논문-등에-사용)
++ [[10단계] 코드 블록(Code Block) : 소스코드, 외부 인용자료 블록처리 등에 사용](#10단계-코드-블록code-block--소스코드-외부-인용자료-블록처리-등에-사용)
 <!-- -->
 ---
 ## [0단계] 글자 입력하기 
@@ -191,6 +192,26 @@ $$p_{\theta}(x) = \int p_{\theta}(2z)p_{\theta}(y\mid k)dz$$
 $$x = argmax_k((x_t-x_u+x_v)^T*x_m)/(||x_b-x_k+x_l||)$$
 <!-- -->
 > 수식은 $$으로 둘러쌓여야 하고 (),{}으로 감싸면 우선순위를 고려한 동일 단위로 인식한다.
+<!-- -->
+[처음으로](#예제-시작하기)
+<!-- -->
+---
+## [10단계] 코드 블록(Code Block) : 소스코드, 외부 인용자료 블록처리 등에 사용
+```
+\```python
+\py_vector = one_hot_encoding("파이",word2index)
+\py_vector.dot(torch_vector)
+\>>> 0.0
+\```
+```
+```python
+py_vector = one_hot_encoding("파이",word2index)
+py_vector.dot(torch_vector)
+>>> 0.0
+```
+> + \```뒤에 python이라고 쓰면 python 언어 스타일에 맞게 구문이 강조된다.
+> + 보통 강조하고 싶은 프로그래밍 언어를 그대로 쓰면 된다.
+> + ex) bash, cpp, dockerfile, markdown, yml, html, http, json, r, ruby, xml, sql … 등
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
