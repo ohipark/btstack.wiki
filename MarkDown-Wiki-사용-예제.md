@@ -150,12 +150,12 @@ __볼드로 진하게 만들다가 *이탤릭으로 기울이고* 다시 볼드�
 ---
 ## 표(Table) : 표 그리기
 ```
-|                  | 수학                        | 평가              |  
+|                 | 수학                        | 평가              |  
 |:--- | ---: | :---: |  
 | 철수             | 90            | 참잘했어요. |  
 | 영희           | 50            | 분발하세요. |
 ```
-|                  | 수학                        | 평가              |  
+|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 수학  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  | 평가 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     |  
 |:--- | ---: | :---: |  
 | 철수             | 90            | 참잘했어요. |  
 | 영희           | 50            | 분발하세요. |
