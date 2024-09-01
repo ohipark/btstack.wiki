@@ -1,4 +1,5 @@
 ## 참고자료  
++ [GitHub Flavored Markdown Spec](https://github.github.com/gfm/)<br>
 + [\[Jekyll Blog\] 마크다운\(Markdown\) 사용법 및 예제](https://theorydb.github.io/envops/2019/05/22/envops-blog-how-to-use-md/)<br>
 + [코드 블록에 대한 Markdown의 네이티브 지원](https://daringfireball.net/projects/markdown/syntax#precode)<br>
 + [GitHub에서 Wiki 쓰기 위한 빠른 시작](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)<br>
