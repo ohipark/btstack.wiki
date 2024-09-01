@@ -259,6 +259,7 @@ py_vector.dot(torch_vector)
 |&spades;| \&#9824;| \&spades;| SPADE |  
 |&#8721;| \&#8721;| \&sum;| N-ary summation |  
 |&#9924;| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
+> + 특수문자나 심볼 코드는 [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp) 참조
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
