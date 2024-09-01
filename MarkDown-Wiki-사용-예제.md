@@ -4,7 +4,9 @@
 + [코드 블록에 대한 Markdown의 네이티브 지원](https://daringfireball.net/projects/markdown/syntax#precode)<br>
 + [GitHub에서 Wiki 쓰기 위한 빠른 시작](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)<br>
 + [GitHub에서 Wiki 기본 쓰기 및 서식 지정 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)<br>
-+ [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp)
++ [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp)  
++ [github Wiki 다이어그램 만들기](https://docs.github.com/ko/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)  
++ [Mermaid 다이어그램 만들기](https://mermaid.js.org/syntax/flowchart.html)  
 <!-- -->
 ---
 ## 예제 시작하기
@@ -260,6 +262,33 @@ py_vector.dot(torch_vector)
 |&#8721;| \&#8721;| \&sum;| N-ary summation |  
 |&#9924;| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
 > + 특수문자나 심볼 코드는 [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp) 참조
+<!-- -->
+[처음으로](#예제-시작하기)
+<!-- -->
+---
+## [11단계] 특수 기호나 심볼 사용하기
++ [github Wiki 다이어그램 만들기](https://docs.github.com/ko/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)  
++ [Mermaid 다이어그램 만들기](https://mermaid.js.org/syntax/flowchart.html)  
+```
+Here is a simple flow chart:
+
+\```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+\```
+```
+Here is a simple flow chart:
+
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
