@@ -280,7 +280,7 @@ graph TD;
     C-->D;
 \```
 ```
-Here is a simple flow chart:
++ Here is a simple flow chart:
 
 ```mermaid
 graph TD;
@@ -288,6 +288,32 @@ graph TD;
     A-->C;
     B-->D;
     C-->D;
+```
+```
+Sequence diagram:
+
+\```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+\```
+```
++ Sequence diagram:
+
+```mermaid
+sequenceDiagram
+    participant Alice
+    participant Bob
+    Alice->>John: Hello John, how are you?
+    loop HealthCheck
+        John->>John: Fight against hypochondria
+    end
+    Note right of John: Rational thoughts <br/>prevail!
+    John-->>Alice: Great!
+    John->>Bob: How about you?
+    Bob-->>John: Jolly good!
 ```
 <!-- -->
 [처음으로](#예제-시작하기)
