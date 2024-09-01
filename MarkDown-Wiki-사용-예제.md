@@ -245,11 +245,12 @@ py_vector.dot(torch_vector)
 ## [11단계] 특수 기호나 심볼 사용하기
 ```
 | Char | Number | Entity | Description |  
-|:---: | :---:  | :---:  |    :---:    |   
+|:---: | :---  | :---  |    :---    |   
 |©| \&#169;| \&copy;| COPYRIGHT |  
 |® | \&#174;| \&reg; | REGISTERED|  
 |♠| \&#9824;| \&spades;| SPADE |  
 |∑| \&#8721;| \&sum;| N-ary summation |  
+|⛄| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
 ```
 | Char | Number | Entity | Description |  
 |:---: | :---  | :---  |    :---    |   
@@ -257,6 +258,7 @@ py_vector.dot(torch_vector)
 |&reg; | \&#174;| \&reg; | REGISTERED|  
 |&spades;| \&#9824;| \&spades;| SPADE |  
 |&#8721;| \&#8721;| \&sum;| N-ary summation |  
+|&#9924;| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
