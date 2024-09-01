@@ -220,6 +220,7 @@ $$x = argmax_k((x_t-x_u+x_v)^T*x_m)/(||x_b-x_k+x_l||)$$
 [처음으로](#예제-시작하기)
 <!-- -->
 ---
+
 ## [10단계] 코드 블록(Code Block) : 소스코드, 외부 인용자료 블록처리 등에 사용
 ```
 \```python
@@ -240,5 +241,20 @@ py_vector.dot(torch_vector)
 [처음으로](#예제-시작하기)
 <!-- -->
 ---
-
-
+## [11단계] 특수 기호나 심볼 사용하기
+```
+| Char | Number | Entity | Description |  
+|:---: | :---:  | :---:  |    :---:    |   
+|©| \&#169;| \&copy;| COPYRIGHT |  
+|® | \&#174;| \&reg; | REGISTERED|  
+|♠| \&#9824;| \&spades;| SPADE |  
+|∑| \&#8721;| \&sum;| N-ary summation |  
+```
+|&copy;| \&#169;| \&copy;| COPYRIGHT |  
+|&reg; | \&#174;| \&reg; | REGISTERED|  
+|&spades;| \&#9824;| \&spades;| SPADE |  
+|&#8721;| \&#8721;| \&sum;| N-ary summation |  
+<!-- -->
+[처음으로](#예제-시작하기)
+<!-- -->
+---
