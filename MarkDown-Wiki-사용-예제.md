@@ -4,7 +4,7 @@
 + [코드 블록에 대한 Markdown의 네이티브 지원](https://daringfireball.net/projects/markdown/syntax#precode)<br>
 + [GitHub에서 Wiki 쓰기 위한 빠른 시작](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)<br>
 + [GitHub에서 Wiki 기본 쓰기 및 서식 지정 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)<br>
-[HTML Symbols](https://www.w3schools.com/html/html_symbols.asp)
++ [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp)
 <!-- -->
 ---
 ## 예제 시작하기
@@ -250,6 +250,8 @@ py_vector.dot(torch_vector)
 |♠| \&#9824;| \&spades;| SPADE |  
 |∑| \&#8721;| \&sum;| N-ary summation |  
 ```
+| Char | Number | Entity | Description |  
+|:---: | :---:  | :---:  |    :---:    |   
 |&copy;| \&#169;| \&copy;| COPYRIGHT |  
 |&reg; | \&#174;| \&reg; | REGISTERED|  
 |&spades;| \&#9824;| \&spades;| SPADE |  
