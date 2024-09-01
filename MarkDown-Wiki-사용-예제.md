@@ -3,7 +3,8 @@
 + [\[Jekyll Blog\] 마크다운\(Markdown\) 사용법 및 예제](https://theorydb.github.io/envops/2019/05/22/envops-blog-how-to-use-md/)<br>
 + [코드 블록에 대한 Markdown의 네이티브 지원](https://daringfireball.net/projects/markdown/syntax#precode)<br>
 + [GitHub에서 Wiki 쓰기 위한 빠른 시작](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)<br>
-+ [GitHub에서 Wiki 기본 쓰기 및 서식 지정 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
++ [GitHub에서 Wiki 기본 쓰기 및 서식 지정 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)<br>
+[HTML Symbols](https://www.w3schools.com/html/html_symbols.asp)
 <!-- -->
 ---
 ## 예제 시작하기
@@ -169,11 +170,7 @@ __볼드로 진하게 만들다가 *이탤릭으로 기울이고* 다시 볼드�
 
 + 유형5(`반응형 이미지` 삽입):<br>
 <br>
-<p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/25423296/163456776-7f95b81a-f1ed-45f7-b7ab-8fa810d529fa.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/25423296/163456779-a8556205-d0a5-45e2-ac17-42d089e3c3f8.png">
-  <img alt="Shows an illustrated sun in light mode and a moon with stars in dark mode." src="https://user-images.githubusercontent.com/25423296/163456779-a8556205-d0a5-45e2-ac17-42d089e3c3f8.png">
-</picture></p>
+TBD
 <br>
 <!-- -->
 [처음으로](#예제-시작하기)
