@@ -22,6 +22,7 @@
 + [[9단계] 수식 입력하기 : 수학, 논문 등에 사용](#9단계-수식-입력하기--수학-논문-등에-사용)
 + [[10단계] 코드 블록(Code Block) : 소스코드, 외부 인용자료 블록처리 등에 사용](#10단계-코드-블록code-block--소스코드-외부-인용자료-블록처리-등에-사용)
 + [[11단계] 특수 기호나 심볼 사용하기](#11단계-특수-기호나-심볼-사용하기)  
++ [[12단계] 다이어그램 만들기](#12단계-다이어그램-만들기)  
 <!-- -->
 ---
 ## [0단계] 글자 입력하기 
@@ -266,7 +267,7 @@ py_vector.dot(torch_vector)
 [처음으로](#예제-시작하기)
 <!-- -->
 ---
-## [11단계] 특수 기호나 심볼 사용하기
+## [12단계] 다이어그램 만들기
 + [github Wiki 다이어그램 만들기](https://docs.github.com/ko/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)  
 + [Mermaid 다이어그램 만들기](https://mermaid.js.org/syntax/flowchart.html)  
 ```
@@ -293,11 +294,17 @@ graph TD;
 Sequence diagram:
 
 \```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+sequenceDiagram
+    participant Alice
+    participant Bob
+    Alice->>John: Hello John, how are you?
+    loop HealthCheck
+        John->>John: Fight against hypochondria
+    end
+    Note right of John: Rational thoughts <br/>prevail!
+    John-->>Alice: Great!
+    John->>Bob: How about you?
+    Bob-->>John: Jolly good!
 \```
 ```
 + Sequence diagram:
