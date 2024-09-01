@@ -169,9 +169,7 @@ __볼드로 진하게 만들다가 *이탤릭으로 기울이고* 다시 볼드�
 ![test image](https://github.com/user-attachments/assets/29335768-08ed-498d-8ad6-b710412d45da)
 
 + 유형5(`반응형 이미지` 삽입):<br>
-<br>
-TBD
-<br>
+TBD<br>
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
