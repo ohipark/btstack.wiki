@@ -5,6 +5,7 @@
 + [MDN Web Docs](https://developer.mozilla.org/en-US/)
 + [CSS Generator Tool](https://cssgenerator.org/)
 + [Codepen(코드펜) : 웹 브라우져를 통해 바로 사용할 수 있는 HTML 편집기](https://codepen.io/pen/)
++ [Best Practices for codepen #1](https://codepen.io/lforalaska-the-scripter/pen/gOdEqYP)
 ---
 ## 1. HTML/CSS 웹 코딩 독학할 때 유용한 사이트 5개 &nbsp; [&#128279;](https://m.blog.naver.com/PostView.naver?blogId=chois421&logNo=222706691161&proxyReferer=https:%2F%2Fwww.google.com%2F&trackingCode=external)
 ```
