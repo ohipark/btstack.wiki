@@ -246,6 +246,7 @@ py_vector.dot(torch_vector)
 <!-- -->
 ---
 ## [11단계] 특수 기호나 심볼 사용하기
+### 특수 글자나 심볼 출력하기
 ```
 | Char | Number | Entity | Description |  
 |:---: | :---  | :---  |    :---    |   
@@ -263,6 +264,13 @@ py_vector.dot(torch_vector)
 |&#8721;| \&#8721;| \&sum;| N-ary summation |  
 |&#9924;| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
 > + 특수문자나 심볼 코드는 [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp) 참조
+<br>
+### 이모지 사용하기
+`:EMOJICODE:`, 콜론, 이모지 이름 순으로 입력하여 글에 이모지를 추가할 수 있습니다.
+`@octocat :+1: This PR looks great - it's ready to merge! :shipit:`
+```
+
+```
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
