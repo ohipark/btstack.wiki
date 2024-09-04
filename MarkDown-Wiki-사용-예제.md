@@ -137,10 +137,9 @@ __볼드로 진하게 만들다가 *이탤릭으로 기울이고* 다시 볼드�
 ---
 ## [7단계] 이미지(Image) : 이미지 보여주기
 ```
-+ 유형1(`이미지` 삽입) :  
-<!-- -->
++ 유형1(`이미지` 삽입) : <br>
 ![이미지](https://theorydb.github.io/assets/img/think/2019-06-25-think-future-ai-1.png "인공지능")
-  
+
 + 유형2(`사이즈를 조절`하고 싶은 경우 HTML 태그로 처리) :   
 <img src="https://theorydb.github.io/assets/img/think/2019-06-25-think-future-ai-1.png" width="300" height="200"> 
 
@@ -158,22 +157,21 @@ __볼드로 진하게 만들다가 *이탤릭으로 기울이고* 다시 볼드�
   <img alt="Shows an illustrated sun in light mode and a moon with stars in dark mode." src="https://user-images.githubusercontent.com/25423296/163456779-a8556205-d0a5-45e2-ac17-42d089e3c3f8.png">
 </picture>
 ```
-+ 유형1(`이미지` 삽입) :<br>
-<br>
++ 유형1(`이미지` 삽입) : <br>
 ![이미지](https://theorydb.github.io/assets/img/think/2019-06-25-think-future-ai-1.png "인공지능")<br>
   
-+ 유형2(`사이즈를 조절`하고 싶은 경우 HTML 태그로 처리) :   
-<br>
+<!-- -->
++ 유형2(`사이즈를 조절`하고 싶은 경우 HTML 태그로 처리) : <br>
 <img src="https://theorydb.github.io/assets/img/think/2019-06-25-think-future-ai-1.png" width="300" height="200"><br>
 
-+ 유형3(이미지 삽입 후, `링크 걸기`) :<br>
-<br>
-[![이미지](https://theorydb.github.io/assets/img/think/2019-06-25-think-future-ai-1.png)](https://theorydb.github.io/think/2019/06/25/think-future-ai/)<br>
++ 유형3(이미지 삽입 후, `링크 걸기`) : <br>
+[![이미지](https://theorydb.github.io/assets/img/think/2019-06-25-think-future-ai-1.png)](https://theorydb.github.io/think/2019/06/25/think-future-ai/)
 
-+ 유형4(Copy & Paste로 이미지 삽입 후, `링크 생성`):<br>
+<!-- -->
++ 유형4(Copy & Paste로 이미지 삽입 후, `링크 생성`): <br>
 ![test image](https://github.com/user-attachments/assets/29335768-08ed-498d-8ad6-b710412d45da)
 
-+ 유형5(`반응형 이미지` 삽입):<br>
++ 유형5(`반응형 이미지` 삽입): <br>
 TBD<br>
 <!-- -->
 [처음으로](#예제-시작하기)
