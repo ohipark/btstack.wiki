@@ -1,3 +1,12 @@
+## 참고자료  
++ [GitHub Flavored Markdown Spec](https://github.github.com/gfm/)<br>
++ [\[Jekyll Blog\] 마크다운\(Markdown\) 사용법 및 예제](https://theorydb.github.io/envops/2019/05/22/envops-blog-how-to-use-md/)<br>
++ [코드 블록에 대한 Markdown의 네이티브 지원](https://daringfireball.net/projects/markdown/syntax#precode)<br>
++ [GitHub에서 Wiki 쓰기 위한 빠른 시작](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)<br>
++ [GitHub에서 Wiki 기본 쓰기 및 서식 지정 구문](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)<br>
++ [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp)  
++ [github Wiki 다이어그램 만들기](https://docs.github.com/ko/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)  
++ [Mermaid 다이어그램 만들기](https://mermaid.js.org/syntax/flowchart.html)  
 <!-- -->
 ---
 ## 예제 시작하기
@@ -222,6 +231,144 @@ py_vector.dot(torch_vector)
 > + \```뒤에 python이라고 쓰면 python 언어 스타일에 맞게 구문이 강조된다.
 > + 보통 강조하고 싶은 프로그래밍 언어를 그대로 쓰면 된다.
 > + ex) bash, cpp, dockerfile, markdown, yml, html, http, json, r, ruby, xml, sql … 등
+<!-- -->
+[처음으로](#예제-시작하기)
+<!-- -->
+---
+## [11단계] 특수 기호나 심볼 사용하기
+### 특수 글자나 심볼 출력하기
+```
+| Char | Number | Entity | Description |  
+|:---: | :---  | :---  |    :---    |   
+|©| \&#169;| \&copy;| COPYRIGHT |  
+|® | \&#174;| \&reg; | REGISTERED|  
+|♠| \&#9824;| \&spades;| SPADE |  
+|∑| \&#8721;| \&sum;| N-ary summation |  
+|⛄| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
+```
+| Char | Number | Entity | Description |  
+|:---: | :---  | :---  |    :---    |   
+|&copy;| \&#169;| \&copy;| COPYRIGHT |  
+|&reg; | \&#174;| \&reg; | REGISTERED|  
+|&spades;| \&#9824;| \&spades;| SPADE |  
+|&#8721;| \&#8721;| \&sum;| N-ary summation |  
+|&#9924;| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
+> + 특수문자나 심볼 코드는 [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp) 참조
+
+<!-- -->
+### [이모지 사용](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#using-emojis)
+`:EMOJICODE:`, 콜론, 이모지 이름 순으로 입력하여 글에 이모지를 추가할 수 있습니다.<br>
+```
+@octocat :+1: This PR looks great - it's ready to merge! :shipit:
+```
+@octocat :+1: This PR looks great - it's ready to merge! :shipit:<br>
+
+`:`을 입력하면 제안된 이모지 목록이 표시됩니다. 입력할 때 목록이 필터링되므로 원하는 이모지를 찾았으면 Tab 또는 Enter 키를 눌러 강조 표시된 결과를 완성합니다.
+
+사용 가능한 이모지 및 코드의 전체 목록을 보려면 [Emoji-Cheat-Sheet](https://github.com/ikatyang/emoji-cheat-sheet/blob/master/README.md)를 확인하세요.<br>
+
+<!-- -->
+### [단락](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#paragraphs)
+텍스트 줄 사이에 빈 줄을 두어 새 단락을 만들 수 있습니다.<br>
+
+<!-- -->
+### [경고, 주의 등 심볼 추가하기](https://docs.github.com/ko/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts)
+경고는 중요한 정보를 강조하는 데 사용할 수 있는 blockquote 구문을 기반으로 한 Markdown 확장입니다. GitHub에서는 콘텐츠의 중요도를 나타내기 위해 고유한 색과 아이콘으로 표시됩니다.
+
+경고는 사용자 성공에 중요한 경우에만 사용하고, 판독기 오버로드를 방지하기 위해 문서당 하나 또는 두 개로 제한합니다. 또한 경고를 연속적으로 배치하지 않아야 합니다. 경고는 다른 요소 내에 중첩될 수 없습니다.
+
+경고를 추가하려면 경고 유형을 지정하는 특수 blockquote 줄을 사용하고, 그 다음에는 표준 blockquote의 경고 정보를 사용합니다. 5가지 유형의 경고를 사용할 수 있습니다.
+```
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+```
+렌더링된 경고는 다음과 같습니다.
+
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+
+[처음으로](#예제-시작하기)
+<!-- -->
+---
+## [12단계] 다이어그램 만들기
++ [github Wiki 다이어그램 만들기](https://docs.github.com/ko/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)  
++ [Mermaid 다이어그램 만들기](https://mermaid.js.org/syntax/flowchart.html)  
+```
+Here is a simple flow chart:
+
+\```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+\```
+```
++ Here is a simple flow chart:
+
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
+```
+Sequence diagram:
+
+\```mermaid
+sequenceDiagram
+    participant Alice
+    participant Bob
+    Alice->>John: Hello John, how are you?
+    loop HealthCheck
+        John->>John: Fight against hypochondria
+    end
+    Note right of John: Rational thoughts <br/>prevail!
+    John-->>Alice: Great!
+    John->>Bob: How about you?
+    Bob-->>John: Jolly good!
+\```
+```
++ Sequence diagram:
+
+```mermaid
+sequenceDiagram
+    participant Alice
+    participant Bob
+    Alice->>John: Hello John, how are you?
+    loop HealthCheck
+        John->>John: Fight against hypochondria
+    end
+    Note right of John: Rational thoughts <br/>prevail!
+    John-->>Alice: Great!
+    John->>Bob: How about you?
+    Bob-->>John: Jolly good!
+```
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
