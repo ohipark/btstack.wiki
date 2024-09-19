@@ -4,9 +4,9 @@
 ***
 ## 목차
 - [Python Unittest 튜토리얼 | unittest 프레임워크를 사용한 Python에서의 단위 테스트](https://www.geeksforgeeks.org/unit-testing-python-unittest/)
-- [Python에서 unittest를 사용하여 테스트를 실행하기 위한 일반적인 디렉토리 구조](#Python에서-unittest를-사용하여-테스트를-실행하기-위한-일반적인-디렉토리 구조)
+- [Python에서 unittest를 사용하여 테스트를 실행하기 위한 일반적인 디렉토리 구조](#python에서-unittest를-사용하여-테스트를-실행하기-위한-일반적인-디렉토리 구조)
 - [파이썬 단위 테스트 함수](#파이썬-단위-테스트-함수)
-    + [assertLessEqual() 함수](assertLessEqual-함수)
+    + [assertLessEqual() 함수](assertlessEqual-함수)
     + assertNotIn() 함수
     + assertNotEqual() 함수
     + assertTrue() 함수
