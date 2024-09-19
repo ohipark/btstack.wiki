@@ -11,6 +11,8 @@
 - [Python Unittest 프레임워크의 Assert 메서드](#Python-Unittest-프레임워크의-Assert-메서드)
 - [Unittest 프레임워크에서 지원하는 OOP 개념](#Unittest-프레임워크에서-지원하는-OOP-개념)
 - [Python Unittest를 사용한 단위 테스트 예제](#Python-Unittest를-사용한-단위-테스트-예제)
+   + [예제 1](#예제-1)
+   + [예제 2](#예제-2)
 
 ***
 ## Python Unittest란 무엇인가요 ?
@@ -53,7 +55,8 @@ unittest에는  변수의 값, 유형 및 존재를 단언하는 많은 메서�
 ## Python Unittest를 사용한 단위 테스트 예제
 이제 Python Unittest 프레임워크를 사용하여 단위 테스트 예제를 구현해보겠습니다.
 
-#### 예제 1: ./src/unitTestExam_1.py, ./test/test_UnitTestExam_1.py
+#### 예제 1
+[./src/unitTestExam_1.py, ./test/test_UnitTestExam_1.py]
 
 - 테스트 대상 함수 : add() 함수(여기서는 두 개의 숫자를 받아서 합을 반환하는 간단한 함수를 작성합니다.
 - TestAddFunction : 상속하는 테스트 케이스 클래스가 포함됩니다.
@@ -133,8 +136,6 @@ Ran 3 tests in 0.001s
 FAILED (failures=1)
 ~~~
 
-[처음으로](#개요)
-***
 여기서 출력의 첫 번째 줄에 있는 "."는 테스트가 통과되었음을 의미합니다.<br>
 테스트를 실행하는 동안 명령줄에 "-v" 옵션을 추가하여 더 자세한 테스트 결과를 얻을 수 있습니다.<br>
 
@@ -161,6 +162,76 @@ Ran 3 tests in 0.001s
 
 FAILED (failures=1)
 ~~~~
+
+단위 테스트에서 가능한 결과는 가능한 테스트 결과에는 세 가지 유형이 있습니다.
+
+- 상세한 테스트 실행 확인
+    + 확인  – 이는 모든 테스트에 통과했다는 것을 의미합니다.
+    + FAIL  – 이는 테스트가 통과되지 않았고 AssertionError 예외가 발생했음을 의미합니다.
+    + ERROR – 이는 테스트가 AssertionError 이외의 예외를 발생시킨다는 것을 의미합니다.
+
+단위 테스트 프레임워크 구현을 이해하기 위해 또 다른 예제를 살펴보겠습니다.
+
+#### 예제 2
+[./test/test_UnitTestExam_2.py]
+
+~~~python
+import unittest
+
+class TestStringMethods(unittest.TestCase):
+
+    def setUp(self):
+        pass
+
+    # Returns True if the string contains 4 a.
+    def test_strings_a(self):
+        self.assertEqual('a'*4, 'aaaa')
+
+    # Returns True if the string is in upper case.
+    def test_upper(self):
+        self.assertEqual('foo'.upper(), 'FOO')
+
+    def test_isupper(self):
+        self.assertTrue('FOO'.isupper())
+        self.assertFalse('Foo'.isupper())
+
+    def test_strip(self):
+        s = 'geeksforgeeks'
+        self.assertEqual(s.strip('geek'), 'sforgeeks')
+
+    # Returns true if the string splits and matches
+    # the given output.
+    def test_split(self):
+        s = 'hello world'
+        self.assertEqual(s.split(), ['hello', 'world'])
+        with self.assertRaises(TypeError):
+            s.split(2)
+
+if __name__ == '__main__':
+    unittest.main()
+~~~
+
+- unittest.TestCase 는 서브클래싱하여 테스트 케이스를 만드는 데 사용됩니다. 맨 아래에 있는 코드의 마지막 블록을 사용하면 파일을 실행하기만 해도 모든 테스트를 실행할 수 있습니다. 
+
+    + assertEqual() – 이 명령문은 얻은 결과가 예상 결과와 같은지 확인하는 데 사용됩니다.
+    + assertTrue() / assertFalse() – 이 문장은 주어진 문장이 참인지 거짓인지 확인하는 데 사용됩니다.
+    + assertRaises() – 이 명령문은 특정 예외를 발생시키는 데 사용됩니다.
+
+- 테스트 설명
+    +  test_strings_a (): 이 테스트는 문자 'a'를 숫자 'x'로 곱한 문자열의 속성을 테스트하는 데 사용됩니다. 출력은 x 곱하기 'a'입니다. 이 경우 assertEqual() 문은 결과가 주어진 출력과 일치하면 true를 반환합니다.
+    + test_upper (): 이 테스트는 주어진 문자열이 대문자로 변환되었는지 확인하는 데 사용됩니다. <br>assertEqual() 문은 반환된 문자열이 대문자이면 true를 반환합니다.
+    + test_isupper (): 이 테스트는 문자열의 속성을 테스트하는 데 사용되며 문자열이 대문자이면 TRUE를 반환하고 그렇지 않으면 False를 반환합니다.<br>이 검증에는 assertTrue() / assertFalse() 문이 사용됩니다.
+    + test_strip (): 이 테스트는 함수에서 전달된 모든 문자가 문자열에서 제거되었는지 확인하는 데 사용됩니다.<br>assertEqual() 문은 문자열이 제거되고 주어진 출력과 일치하면 true를 반환합니다.
+    + test_split( ): 이 테스트는 문자열의 split 함수를 확인하는 데 사용됩니다.<br>이 함수는 함수에서 전달된 인수를 통해 문자열을 분할하고 결과를 목록으로 반환합니다.<br>이 경우 assertEqual() 문은 결과가 주어진 출력과 일치하면 true를 반환합니다.
+    + unittest.main()은 테스트 스크립트에 대한 명령줄 인터페이스를 제공합니다. 명령줄에서 위의 스크립트를 실행하면 다음 출력이 생성됩니다.
+
+~~~
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+~~~
 
 [처음으로](#개요)
 ***
