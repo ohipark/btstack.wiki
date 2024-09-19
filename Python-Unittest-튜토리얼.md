@@ -86,6 +86,81 @@ class TestAddFunction(unittest.TestCase):
 if __name__ == '__main__':
     unittest.main()
 ~~~
+이것은 단일 테스트를 갖는 unittest 프레임워크를 사용하는 기본 테스트 코드입니다.<br>
+이 test() 메서드는 결과가 TRUE면 성공이고, FALSE이면 실패합니다.<br>
+
+이제 Python에서 Unittest 파일을 실행하는 방법을 살펴보겠습니다.<br>
+단위 테스트를 실행하려면 터미널에서 test폴더로 이동하여 다음 명령을 실행하세요.
+
+~~~
+python test_UnitTestExam_1.py
+~~~
+
+다음은 실행 결과 입니다.
+~~~
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+~~~
+3개 테스트 실행 성공입니다.
+
+그러나 예를 들어, test_add_positive_numbers 에서 예상 값을 3에서 2로 변경하면 테스트는 실패하고 다음과 같은 출력이 나옵니다.
+
+- 실패 예제를 위해 수정된 코드
+~~~
+...
+    def test_add_positive_numbers(self):
+        self.assertEqual(add(1, 2), 2)
+...
+~~~
+
+- 실패에 대한 출력 값
+~~~
+..F
+======================================================================
+FAIL: test_add_positive_numbers (__main__.TestAddFunction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "c:/00/devProj/python/unitTestExample/unitTestExam_1/test/test_UnitTestExam_1.py", line 9, in test_add_positive_numbers
+    self.assertEqual(add(1, 2), 2)
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)
+~~~
+
+[처음으로](#개요)
+***
+여기서 출력의 첫 번째 줄에 있는 "."는 테스트가 통과되었음을 의미합니다.<br>
+테스트를 실행하는 동안 명령줄에 "-v" 옵션을 추가하여 더 자세한 테스트 결과를 얻을 수 있습니다.<br>
+
+- 상세한 정보요청 실행 예제
+~~~~
+> python test_UnitTestExam_1.py -v
+~~~~
+- 상세한 정보요청 실행 결과
+~~~~
+test_add_mixed_numbers (__main__.TestAddFunction) ... ok
+test_add_negative_numbers (__main__.TestAddFunction) ... ok
+test_add_positive_numbers (__main__.TestAddFunction) ... FAIL
+
+======================================================================
+FAIL: test_add_positive_numbers (__main__.TestAddFunction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_UnitTestExam_1.py", line 9, in test_add_positive_numbers
+    self.assertEqual(add(1, 2), 2)
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)
+~~~~
 
 [처음으로](#개요)
 ***
