@@ -34,7 +34,6 @@
 - [파이썬 | 단위 테스트에서의 예외적 조건 테스트](#파이썬--단위-테스트에서의-예외적-조건-테스트)
 - [파이썬에서 단위 테스트 시작하기](#파이썬에서-단위-테스트-시작하기)
 - [단위 테스트를 위해 Pytest를 사용하는 방법](#단위-테스트를-위해-pytest를-사용하는-방법)
-- [파이썬 단위 테스트를 이용한 웹 크롤러 함수를 멋지게 모의하는 방법은?](#파이썬-단위-테스트를-이용한-웹-크롤러-함수를-멋지게-모의하는-방법은)
 - [파이썬 단위 테스트에 Mock을 이용하여 웹 크롤러 함수를 멋지게 테스트하는 방법은?](#파이썬-단위-테스트에-mock을-이용하여-웹-크롤러-함수를-멋지게-테스트하는-방법은)
 ***
 ## Python에서 unittest를 사용하여 테스트를 실행하기 위한 일반적인 디렉토리 구조
@@ -2416,6 +2415,43 @@ pytest
 ## 파이썬 단위 테스트에 Mock을 이용하여 웹 크롤러 함수를 멋지게 테스트하는 방법은?
 
 Prerequisite: Python | Unit Test Objects Patching
+
+단위 테스트는 소프트웨어의 가장 작은 테스트 가능한 부분을 테스트하는 소프트웨어 테스트의 첫 번째 수준입니다. 이는 소프트웨어의 각 단위가 설계대로 수행되는지 확인하는 데 사용됩니다. 단위 테스트 프레임워크는 파이썬의 xUnit 스타일 프레임워크입니다. "Mock을 이용하여 웹 크롤러를 멋지게 시험하는 방법"에 대해 자세히 알아보기 전에 이에 대한 몇 가지 기본 사항을 이해해 보겠습니다.
+
+### Mock이란 무엇인가?
+
+Mock은 unittest 모듈 의 하위 모듈(클래스)입니다 . mock 모듈을 사용하면 테스트하는 전체 시스템의 특정 부분을 mock 객체로 대체할 수 있습니다.
+
+- 수행할 단계:
+
+    + unittest.mock 모듈 에서 모의 ​​클래스를 가져옵니다 .
+    + Mock 클래스 의 인스턴스를 생성합니다 .
+    + 모의 객체의 메서드를 설정합니다.
+    + 결과 출력
+
+- 예:
+
+다른 파이썬 클래스를 모방하여 모의를 이해해 보겠습니다. 이 예에서 우리는 모의된 클래스에서 호출된 메서드와 그 메서드에 전달된 매개변수를 볼 것입니다.
+
+~~~python
+# importing mock from unittest.mock module 
+from unittest.mock import Mock 
+  
+# defining instance of our mock 
+our_mock = Mock() 
+  
+# defining mock object’s __str__ method 
+our_mock.__str__ = Mock(return_value='GeeksforGeeks Mocking Example') 
+  
+# executing str function for output 
+print(str(our_mock))
+~~~
+
+- 출력:
+
+~~~
+GeeksforGeeks Mocking Example
+~~~
 
 [처음으로](#목차)
 ***
