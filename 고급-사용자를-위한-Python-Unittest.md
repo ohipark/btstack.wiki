@@ -5,6 +5,8 @@
 - [unittest.mock — mock object library](https://docs.python.org/3/library/unittest.mock.html)
 - [Python testing in Visual Studio Code](https://code.visualstudio.com/docs/python/testing)
 - [[파이썬] 단위 테스트의 시작 (unittest)](https://www.daleseo.com/python-unittest-testcase/)
+- [doctest — Test interactive Python examples](https://docs.python.org/3/library/doctest.html)
+- [파이썬에서의 테스트 주도 개발(TDD)과 단위 테스트](https://f-lab.kr/insight/python-tdd-and-unit-testing?gad_source=1&gclid=Cj0KCQjwurS3BhCGARIsADdUH52SE2xDRZIgrTFi5YxSkykTS2Xiwoi1fPjFP43JbMdA5YULkAnYbSwaAnQyEALw_wcB)
 <!-- -->
 ***
 ## 목차
