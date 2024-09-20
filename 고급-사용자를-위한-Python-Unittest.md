@@ -2164,43 +2164,22 @@ doctest를 사용한 Python 단위 테스트
 unittest에는 변수의 값, 유형 및 존재를 단언하는 많은 메서드가 있습니다. 단언을 작성하는 데 일반적으로 사용되는 메서드 중 일부는 다음과 같습니다.
 
 |방법|설명|
-|방법|설명|
+| :---: | :---: |
+|.a, b와 같음을 주장합니다.|a 와 같은지  확인합니다  . b표현식과 유사합니다  .a == b|
+|.참(x)를 주장합니다.|의 부울 값이  x True이고  bool(x) is True.과 동일하다고 주장합니다.|
+|.a, b인스턴스임을 주장합니다.|표현식과 유사하게  a 클래스의 인스턴스임을  주장합니다  .bisinstance(a, b)|
+|.assertIsNone(x)|None이 되도록 보장합니다. 이는  x 표현식과 유사합니다  x is None.|
+|.거짓을 주장하다(x)|와 유사하게 부울 값이  x False임을  주장합니다 bool(x) is False.|
+|.assertIs(a, b)|a 와 동일한  지 확인합니다  . 이는 b표현식과 유사합니다  .a is b|
+|.a, b에서 주장|a 의 멤버인지  확인합니다  . b이는 표현식과 유사합니다  .a in b|
 
+### 더욱 진보된 테스트 시나리오
 
-.a, b와 같음을 주장합니다.
+- 고정장치는 입력으로 생성된 데이터를 재활용하는 데 사용되는 것입니다.
+- 매개변수화는 다른 값을 전달하고 같은 결과를 기대함으로써 동일한 테스트를 여러 번 실행하는 것과 같습니다.
+- 예상되는 실패 처리, 통합 테스트 작성, 여러 환경에서의 테스트 등 다양한 시나리오를 다루어야 합니다.
 
-a와 같은지 확인합니다 . b표현식과 유사합니다 .a == b
-
-.참(x)를 주장합니다.
-
-의 부울 값이 xTrue이고 bool(x) is True.과 동일하다고 주장합니다.
-
-.a, b인스턴스임을 주장합니다.
-
-표현식과 유사하게 a클래스의 인스턴스임을 주장합니다 .bisinstance(a, b)
-
-.assertIsNone(x)
-
-None이 되도록 보장합니다. 이는 x표현식과 유사합니다 x is None.
-
-.거짓을 주장하다(x)
-
-와 유사하게 부울 값이 xFalse임을 주장합니다 bool(x) is False.
-
-.assertIs(a, b)
-
-a와 동일한 지 확인합니다 . 이는 b표현식과 유사합니다 .a is b
-
-.a, b에서 주장
-
-a의 멤버인지 확인합니다 . b이는 표현식과 유사합니다 .a in b
-
-더욱 진보된 테스트 시나리오
-고정장치는 입력으로 생성된 데이터를 재활용하는 데 사용되는 것입니다.
-매개변수화는 다른 값을 전달하고 같은 결과를 기대함으로써 동일한 테스트를 여러 번 실행하는 것과 같습니다.
-예상되는 실패 처리, 통합 테스트 작성, 여러 환경에서의 테스트 등 다양한 시나리오를 다루어야 합니다.
 아래 예는 잘못된 데이터 유형에 대한 테스트를 작성하는 방법을 보여줍니다.
-
 
 ~~~python
 import unittest
@@ -2224,44 +2203,44 @@ class TestSumDifferentPatterns(unittest.TestCase):
 if __name__ == '__main__':
     unittest.main()
 ~~~
-산출:
 
+- 출력:
+
+~~~
 .F 
-================================================================================= 
-실패: test_list_tuple_values ​​(__main__.TestSumDifferentPatterns) 
----------------------------------------------------------------------- 
-추적(최근 호출이 마지막에 있음): 
-파일 "......py", 10번째 줄, test_list_tuple_values에서 
+================================================= =====================
+FAIL: test_list_tuple_values ​​(__main__.TestSumDifferentPatterns) 
+Traceback (most recent call last):
+   File "......py", 10번째 줄, test_list_tuple_values에서 
    self.assertEqual(result, 600) 
-AssertionError: 420 != 600 
----------------------------------------------------------------------- 
-0.001초 안에 테스트 2개 실행 
-실패(실패=1)
-테스트 실행 자동화
-Continuous Integration/Continuous Deployment 도구를 사용할 수 있습니다. 이 도구는 테스트를 실행하고, 컴파일하고, 게시하고, 프로덕션에 배포하는 데 도움이 됩니다.
-https://travis-ci.com/ 은 Python과 잘 작동하는 오픈 소스 프로젝트 중 하나입니다. 사이트에 로그인하여 아래 내용으로 travis.yml을 만듭니다.
+AssertionError: 420 != 600
+------------------------------------- -------
+Ran 2 tests in 0.001s
 
-언어: 파이썬 
-파이썬:
-<필요에 따라 2.7 또는 3.7 버전을 포함합니다.>
-
-설치:
-~~~python
-– pip install -r <요구 사항 파일>
+FAILED (failures=1)
 ~~~
 
+### 테스트 실행 자동화
 
-스크립트: 
-~~~python
-– python -m unittest discover
+Continuous Integration/Continuous Deployment 도구를 사용할 수 있습니다. 이 도구는 테스트를 실행하고, 컴파일하고, 게시하고, 프로덕션에 배포하는 데 도움이 됩니다.<br>
+https://travis-ci.com/ 은 Python과 잘 작동하는 오픈 소스 프로젝트 중 하나입니다. 사이트에 로그인하여 아래 내용으로 travis.yml을 만듭니다.
+
+~~~
+language: python python:<Include the versions as 2.7 or 3.7 whichever required>
+install:
+   – pip install -r <your requirements file>
+script:
+   – python -m unittest discover
 ~~~
 
 위 파일은 "Travis CI"에게 이 파일을 조사하고, 주어진 Python 버전에 대해 요구 사항 파일에 명시된 대로 필요한 패키지를 설치하여 테스트 사례를 테스트하고, 마지막으로 아래 명령을 실행하여 테스트를 실행하도록 지시합니다.
 
 ~~~python
-python -m unittest 발견
+python -m unittest discover
 ~~~
- 귀하의 자격증과 비교한 결과는 웹사이트에 표시됩니다.
+
+결과는 웹 사이트에 로그인해서 확인 가능합니다.
+(Results are on the website against your credential.)
 
 [처음으로](#목차)
 ***
@@ -2273,430 +2252,3 @@ python -m unittest 발견
 
 [처음으로](#목차)
 ***
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-파이썬에서 단위 테스트는 우리가 단위라고 부르는 다른 모듈과 파일을 테스트하기 위해 작성된 코드 세그먼트입니다. 파이썬 단위 테스트는 소프트웨어 개발 프로세스에서 매우 중요한 부분으로, 코드가 오류 없이 제대로 작동하는지 확인하는 데 도움이 됩니다. 이 글에서는 예제와 적절한 설명을 통해 [파이썬 테스트 에 대해 알아보겠습니다.](https://www.geeksforgeeks.org/python-testing/)
-
-목차
-
-[Python 단위 테스트란 무엇인가요?](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#what-is-python-unit-testing)
-[주장 진술](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#the-assert-statement)
-[단위 테스트 구현 | Unittest](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#implementing-unit-tests-unittest)
-[단위 테스트 구현 | Pytest](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#implementing-unittests-pytest)
-[단위 테스트 구현 | Nose](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#implementing-unit-tests-nose)
-[단위 테스트 구현 | Doctest](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#implementing-unit-tests-doctest)
-[파이썬 테스트에서 어설션을 작성하는 방법](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#how-to-write-assertions-in-python-testing)
-[더욱 진보된 테스트 시나리오](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#more-advanced-testing-scenarios)
-[테스트 실행 자동화](https://www.geeksforgeeks.org/python-unit-testing/?ref=oin_asr23#automating-the-execution-of-tests)
-Python 단위 테스트란 무엇인가요?
-Python 단위 테스트는 소프트웨어 애플리케이션의 개별 단위 또는 구성 요소를 시스템의 나머지 부분과 분리하여 테스트하는 소프트웨어 테스트 기술입니다. Python 단위 테스트의 주요 목표는 소프트웨어의 각 단위가 사양에 따라 설계된 대로 수행되는지 확인하는 것입니다. 각 단위 테스트는 코드의 작은 부분을 살펴보고, 상황이 약간 까다로워지더라도 작동하는지 확인합니다.
-
-프로그래머는 각각의 부분을 개별적으로 테스트함으로써, 양말에 작은 구멍이 생겨 더 커지기 전에 찾는 것처럼, 실수를 일찍 발견하여 수정할 수 있습니다. 또한 개발자는 개발 주기 초기에 버그를 발견하여 수정함으로써 더 나은 코드 품질과 더 강력한 소프트웨어를 얻을 수 있습니다.
-
-단위 테스트의 주요 아이디어는 코드가 잘 작동하고 나중에 문제가 발생하지 않는지 확인하는 것입니다. 따라서 개발자는 프로그램을 빌드하는 동안 이러한 테스트를 수행하여 프로그램이 강력하고 사람들이 사용할 때 깨지지 않는지 확인할 수 있습니다.
-
-파이썬 테스트 프레임워크의 종류
-Python에는 단위 테스트를 보다 쉽게 ​​만들어주는 두 가지 주요 프레임워크가 있습니다.
-
-단위 테스트
-파이테스트
-코 또는 코2
-닥터테스트
-주장 진술
-테스트 프레임워크로 들어가기 전에, assert 문을 이해해 보겠습니다. 이것은 일반적으로 unittest와 pytest와 같은 Python 단위 테스트 프레임워크에서 테스트 중에 코드의 정확성을 검증하는 데 사용됩니다. Python의 assert 문은 주어진 조건이 참인지 거짓인지 확인하는 데 사용됩니다. 이것은 주로 디버깅 및 테스트 목적으로 사용되어 코드 개발 중에 프로그래머가 내린 가정을 검증합니다.
-
-assert 문의 구문
-[Python에서 assert 문의](https://www.geeksforgeeks.org/python-assert-keyword/) 구문은 다음과 같습니다 .
-
-조건, 메시지 주장
-condition : 평가할 표현식입니다. True로 평가되면 프로그램은 정상적으로 실행을 계속합니다. False로 평가되면 AssertionError 예외가 발생합니다.
-메시지 (선택 사항): 어설션이 실패할 때 추가 컨텍스트를 제공하기 위해 제공할 수 있는 선택 사항 메시지입니다. 이 메시지는 어설션이 실패할 때 추적과 함께 표시됩니다.
-[단위 테스트 구현 | unittest](https://www.geeksforgeeks.org/unit-testing-python-unittest/)
-unittest는 Python으로 테스트하는 데 사용되는 표준 Python 라이브러리에 내장되어 있습니다.  import unittest는  이를 사용하기 위한 코드의 시작 줄이어야 합니다. Python 버전에 따라 달라지는데, 이후 버전의 Python은 unittest를 지원하고 이전 버전은 unittest2를 지원하므로 다를 수 있습니다.
-
-예 :
-
-이 예제에서는 Python의 unittest 프레임워크를 사용하여 숫자 목록의 합이 예상 값과 일치하는지 확인하는 단위 테스트 클래스입니다.
-
-
-# import library
-import unittest
-
-# create a class
-class TestXXXXX(unittest.TestCase):
-
-    # define a function
-    def test_xxxxxxx(self):
-    
-        data = [100, 200, 300]
-        result = sum(data)
-        self.assertEqual(result, 6000)
-
-# driver code
-if __name__ == '__main__':
-
-    unittest.main()
-산출:
-
-=========================================================================== 
-.F 
-실패: test_xxxxxxx (__main__.TestXXXXX) 
----------------------------------------------------------------------- 
-추적(최근 호출이 마지막에 있음): 
-파일 "......py", 8번째 줄, test_xxxxxxx에서 
-   self.assertEqual(result, 6000) 
-AssertionError: 600 != 6000 
----------------------------------------------------------------------- 
-0.001초에 테스트 1개 실행 
-실패(실패=1)
-[단위 테스트 구현 | Pytest](https://www.geeksforgeeks.org/pytest-tutorial-testing-python-application-using-pytest/)
-[Pytest는](https://www.geeksforgeeks.org/how-to-use-pytest-for-unit-testing/) Python에서 테스트를 위해 Python에서 제공하는 내장 라이브러리입니다. 테스트를 작성하고 실행하는 과정을 간소화합니다. Pytest는 단위 테스트 테스트 케이스 실행을 지원합니다. 내장된 assert 문 지원, 테스트 케이스 필터링, 마지막으로 실패한 테스트에서 복귀 등의 이점이 있습니다.
-
-명령 프롬프트에 다음 명령을 작성하여 Pytest를 설치할 수 있습니다.
-
-pip로 pytest 설치
-간단한 예로 시작해 보겠습니다. 여기서는 math_functions.py라는 이름의 파일을 만들 것입니다.
-
-
-# math_functions.py
-def add(x, y):
-    return x + y
-
-def subtract(x, y):
-    return x - y
-이제 test_math_functions.py 라는 이름의 다른 파일을 만들 것입니다 . 이 파일은 샘플 입력을 사용하여 pytest를 사용하여 테스트를 수행하기 위해 만들고 있습니다.
-
-
-# test_math_functions.py
-import math_functions
-
-def test_add():
-    assert math_functions.add(2, 3) == 5
-    assert math_functions.add(-1, 1) == 0
-    assert math_functions.add(0, 0) == 0
-
-def test_subtract():
-    assert math_functions.subtract(5, 3) == 2
-    assert math_functions.subtract(0, 0) == 0
-    assert math_functions.subtract(-1, -1) == 0
-pytest를 사용하여 이러한 테스트를 실행하려면 터미널에서 이러한 파일이 있는 디렉토리로 이동하여 다음을 실행하세요.
-
-파이테스트
-출력 :
-
-이미지-(1)
-
-[단위 테스트 구현 | Nose](https://www.geeksforgeeks.org/getting-started-with-nose-testing-in-python/)
-"Nose"는 Python에서 인기 있는 테스트 프레임워크로, 주로 단위 테스트를 작성하는 데 사용됩니다. Nose는 Python의 내장된 unittest 모듈의 기능을 확장하는 테스트 러너입니다. 테스트를 작성하기 위한 더 간단한 구문을 제공하고 테스트 검색, 병렬 테스트 실행 및 플러그인 지원을 위한 추가 기능을 제공합니다.
-
-코 설치
-
-pip 설치 코
-이제 nose를 사용하여 단위 테스트를 수행하려면 main.py 라는 파일을 만들고 다음 테스트 코드를 작성합니다.
-
-메인.파이
-
-
-def test_addition():
-    assert 1 + 1 == 2
-
-def test_subtraction():
-    assert 3 - 1 == 2
-    
-이 프로그램을 실행하려면 다음 명령을 작성합니다.
-
-nosetests main.py
-출력 :
-
-스크린샷-2024-04-17-164451
-nose를 사용한 Python 단위 테스트
-
-[단위 테스트 구현 | Doctest](https://www.geeksforgeeks.org/testing-in-python-using-doctest-module/)
-Doctest 모듈은 docstring 내에서 대화형 Python 세션 형태로 테스트를 작성한 다음 해당 테스트를 자동으로 실행하여 코드가 예상대로 작동하는지 확인하는 데 사용됩니다. Doctest 모듈은 대화형 셸 명령처럼 보이는 docstring의 패턴을 찾습니다.
-
-이제 main.py라는 이름의 파일을 만들고 docstring을 이용해 테스트 코드를 생성하겠습니다.
-
-메인.파이
-
-
-def add(a, b):
-    """
-    Function to add two numbers.
-
-    >>> add(2, 3)
-    5
-    >>> add(-1, 1)
-    0
-    """
-    return a + b
-
-def subtract(a, b):
-    """
-    Function to subtract two numbers.
-
-    >>> subtract(5, 2)
-    3
-    >>> subtract(10, 5)
-    4
-    """
-    return a - b
-프로그램을 실행하려면 main.py 파일이 있는 같은 디렉토리에 있는 터미널에 다음 명령을 작성합니다.
-
-파이썬 -m doctest main.py
-출력 :
-
-스크린샷-2024-04-17-165622
-doctest를 사용한 Python 단위 테스트
-
-파이썬 테스트에서 어설션을 작성하는 방법
-어설션은 알려진 응답과 출력을 비교하는 것에 불과합니다. 즉, 위 코드에서 우리는 10, 20, 30이라는 3개의 값을 포함하는 리스트를 전달했고, 그 곱셈 결과가 6000이라는 것을 알고 있습니다. 따라서 코드의 마지막 단계로 어설션 코드를 작성하게 될 것이고, 위 코드는 assertEqual을 도출해내고 확실히 6000을 출력할 것이므로 테스트 케이스는 통과합니다. 
-
-unittest에는 변수의 값, 유형 및 존재를 단언하는 많은 메서드가 있습니다. 단언을 작성하는 데 일반적으로 사용되는 메서드 중 일부는 다음과 같습니다.
-
-방법
-
-설명
-
-.a, b와 같음을 주장합니다.
-
-a와 같은지 확인합니다 . b표현식과 유사합니다 .a == b
-
-.참(x)를 주장합니다.
-
-의 부울 값이 xTrue이고 bool(x) is True.과 동일하다고 주장합니다.
-
-.a, b인스턴스임을 주장합니다.
-
-표현식과 유사하게 a클래스의 인스턴스임을 주장합니다 .bisinstance(a, b)
-
-.assertIsNone(x)
-
-None이 되도록 보장합니다. 이는 x표현식과 유사합니다 x is None.
-
-.거짓을 주장하다(x)
-
-와 유사하게 부울 값이 xFalse임을 주장합니다 bool(x) is False.
-
-.assertIs(a, b)
-
-a와 동일한 지 확인합니다 . 이는 b표현식과 유사합니다 .a is b
-
-.a, b에서 주장
-
-a의 멤버인지 확인합니다 . b이는 표현식과 유사합니다 .a in b
-
-더욱 진보된 테스트 시나리오
-고정장치는 입력으로 생성된 데이터를 재활용하는 데 사용되는 것입니다.
-매개변수화는 다른 값을 전달하고 같은 결과를 기대함으로써 동일한 테스트를 여러 번 실행하는 것과 같습니다.
-예상되는 실패 처리, 통합 테스트 작성, 여러 환경에서의 테스트 등 다양한 시나리오를 다루어야 합니다.
-아래 예는 잘못된 데이터 유형에 대한 테스트를 작성하는 방법을 보여줍니다.
-
-
-import unittest
-
-class TestSumDifferentPatterns(unittest.TestCase):
-    def test_list_tuple_values(self):
-
-        # Summation of numbers present
-        # in a tuple value
-        data = (10*2, 200*2)
-        result = sum(data)
-        self.assertEqual(result, 600)
-
-    def test_bad_data_type(self):
-        data = "alpha value passed instead of numeric"
-        
-        with self.assertRaises(TypeError):
-            result = sum(data)
-
-
-if __name__ == '__main__':
-    unittest.main()
-산출:
-
-.F 
-================================================================================= 
-실패: test_list_tuple_values ​​(__main__.TestSumDifferentPatterns) 
----------------------------------------------------------------------- 
-추적(최근 호출이 마지막에 있음): 
-파일 "......py", 10번째 줄, test_list_tuple_values에서 
-   self.assertEqual(result, 600) 
-AssertionError: 420 != 600 
----------------------------------------------------------------------- 
-0.001초 안에 테스트 2개 실행 
-실패(실패=1)
-테스트 실행 자동화
-Continuous Integration/Continuous Deployment 도구를 사용할 수 있습니다. 이 도구는 테스트를 실행하고, 컴파일하고, 게시하고, 프로덕션에 배포하는 데 도움이 됩니다.
-https://travis-ci.com/ 은 Python과 잘 작동하는 오픈 소스 프로젝트 중 하나입니다. 사이트에 로그인하여 아래 내용으로 travis.yml을 만듭니다.
-
-언어: 파이썬 
-파이썬:
-<필요에 따라 2.7 또는 3.7 버전을 포함합니다.>
-
-설치:
-– pip install -r <요구 사항 파일>
-
-
-스크립트: 
-– python -m unittest discover
-
-위 파일은 "Travis CI"에게 이 파일을 조사하고, 주어진 Python 버전에 대해 요구 사항 파일에 명시된 대로 필요한 패키지를 설치하여 테스트 사례를 테스트하고, 마지막으로 아래 명령을 실행하여 테스트를 실행하도록 지시합니다.
-
-python -m unittest 발견
- 귀하의 자격증과 비교한 결과는 웹사이트에 표시됩니다.
