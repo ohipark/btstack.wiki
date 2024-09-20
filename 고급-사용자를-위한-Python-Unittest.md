@@ -3,6 +3,7 @@
 - [unittest — Unit testing framework](https://docs.python.org/3/library/unittest.html)
 - [unittest.mock — getting started](https://docs.python.org/3/library/unittest.mock-examples.html)
 - [unittest.mock — mock object library](https://docs.python.org/3/library/unittest.mock.html)
+- [[파이썬] 테스트 모킹 - unittest.mock](https://www.daleseo.com/python-unittest-mock/)
 - [Python testing in Visual Studio Code](https://code.visualstudio.com/docs/python/testing)
 - [[파이썬] 단위 테스트의 시작 (unittest)](https://www.daleseo.com/python-unittest-testcase/)
 - [doctest — Test interactive Python examples](https://docs.python.org/3/library/doctest.html)
