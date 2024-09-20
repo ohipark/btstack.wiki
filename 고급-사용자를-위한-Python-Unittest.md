@@ -2171,6 +2171,22 @@ doctest를 사용한 Python 단위 테스트
 
 unittest에는 변수의 값, 유형 및 존재를 단언하는 많은 메서드가 있습니다. 단언을 작성하는 데 일반적으로 사용되는 메서드 중 일부는 다음과 같습니다.
 
+|Method|Checks that|
+| :---: | :---: |
+| assertEqual(a,b) | a==b |
+| assertNotEqual(a,b) | a != b |
+| assertTrue(x)	bool(x) | is True |
+| assertFalse(x) | bool(x) is False |
+| assertIs(a,b) | a is b |
+| assertIs(a,b) | a is b |
+| assertIsNot(a, b) | a is not b |
+| assertIsNone(x) | x is None |
+| assertIsNotNone(x) | x is not None |
+| assertIn(a, b) | a in b |
+| assertNotIn(a, b) | a not in b |
+| assertIsInstance(a, b) | isinstance(a, b) |
+| assertNotIsInstance(a, b) | not isinstance(a, b) |
+<br>
 |방법|설명|
 | :---: | :---: |
 |.a, b와 같음을 주장합니다.|a 와 같은지  확인합니다  . b표현식과 유사합니다  .a == b|
