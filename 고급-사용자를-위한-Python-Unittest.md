@@ -1,5 +1,10 @@
 > 참고문서
 - [Python Unittest 튜토리얼 | unittest 프레임워크를 사용한 Python에서의 단위 테스트](https://www.geeksforgeeks.org/unit-testing-python-unittest/)
+- [unittest — Unit testing framework](https://docs.python.org/3/library/unittest.html)
+- [unittest.mock — getting started](https://docs.python.org/3/library/unittest.mock-examples.html)
+- [unittest.mock — mock object library](https://docs.python.org/3/library/unittest.mock.html)
+- [Python testing in Visual Studio Code](https://code.visualstudio.com/docs/python/testing)
+- [[파이썬] 단위 테스트의 시작 (unittest)](https://www.daleseo.com/python-unittest-testcase/)
 <!-- -->
 ***
 ## 목차
