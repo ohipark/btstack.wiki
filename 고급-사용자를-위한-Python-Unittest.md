@@ -35,6 +35,7 @@
 - [파이썬에서 단위 테스트 시작하기](#파이썬에서-단위-테스트-시작하기)
 - [단위 테스트를 위해 Pytest를 사용하는 방법](#단위-테스트를-위해-pytest를-사용하는-방법)
 - [파이썬 단위 테스트를 이용한 웹 크롤러 함수를 멋지게 모의하는 방법은?](#파이썬-단위-테스트를-이용한-웹-크롤러-함수를-멋지게-모의하는-방법은)
+- [파이썬 단위 테스트에 Mock을 이용하여 웹 크롤러 함수를 멋지게 테스트하는 방법은?](#파이썬-단위-테스트에-mock을-이용하여-웹-크롤러-함수를-멋지게-테스트하는-방법은)
 ***
 ## Python에서 unittest를 사용하여 테스트를 실행하기 위한 일반적인 디렉토리 구조
 
@@ -2187,7 +2188,9 @@ unittest에는 변수의 값, 유형 및 존재를 단언하는 많은 메서드
 | assertIsInstance(a, b) | isinstance(a, b) |
 | assertNotIsInstance(a, b) | not isinstance(a, b) |
 <!-- -->
-<br>
+
+한글로 풀이하면 다음을 참고하시오
+
 <!-- -->
 |방법|설명|
 | :---: | :---: |
@@ -2272,9 +2275,146 @@ python -m unittest discover
 ***
 ## 단위 테스트를 위해 Pytest를 사용하는 방법
 
+단위 테스트는 우리가 작성한 코드를 테스트할 때 중요한 방법입니다. 테스트를 통해 코드가 제대로 작동하는지 확인할 수 있으므로 중요한 프로세스입니다. 이 글에서는 Python 에서 단위 테스트를 위해 Pytest를 사용하는 방법을 살펴보겠습니다 .
+
+### 단위 테스트를 위한 Pytest
+
+#### 1단계: 설치
+
+단위 테스트를 위해 Pytest를 사용하려면 먼저 설치해야 합니다. 명령 프롬프트에 다음 명령을 작성하여 Pytest를 설치할 수 있습니다.
+
+~~~
+pip install pytest
+~~~
+
+pytest가 올바르게 설치되었는지 확인하려면 명령 프롬프트에 다음 명령을 입력하면 됩니다.
+
+~~~
+pytest --version
+~~~
+
+이러한 명령이 Pytest의 버전을 출력하면 Pytest가 올바르게 설치되었다고 할 수 있습니다. 그렇지 않으면 패키지를 설치하는 동안 문제가 있을 수 있습니다.
+
+#### 2단계: Pytest에서 테스트 파일 및 함수 이름 지정
+
+모듈을 테스트하기 위해 특정 테스트 파일을 만들 때, 'Pytest' 명령을 입력하여 명령 프롬프트에서 테스트를 실행할 수 있습니다. 하지만 이를 위해서는 현재 작업 디렉토리가 테스트 파일이 저장된 디렉토리여야 합니다. 'Pytest' 명령을 실행하면(테스트 파일이 저장된 디렉토리에서), 해당 디렉토리와 하위 디렉토리에 있는 테스트 파일을 스스로 감지합니다.
+
+이 테스트 파일 감지 메커니즘이 작동하려면 Pytest에서 테스트 파일의 이름을 지정하는 규칙이 있습니다. Pytest의 테스트 파일은 'test_'로 시작하거나 '_test'로 끝나야 합니다. 예를 들어 Pytest가 테스트 파일을 감지하려면 'test_file' 또는 'file_test'라는 이름이 유효합니다. 테스트 파일이 이러한 조건을 따르지 않으면 Pytest는 해당 테스트를 무시하고 실행하지 않습니다.
+
+또한, 테스트 파일의 테스트 함수/메서드는 탐지를 위한 몇 가지 명명 조건이 있습니다. 테스트 함수/메서드의 이름은 'test_' 또는 'test'로 시작해야 합니다. 예를 들어, 'test_function' 또는 'testmethod'는 테스트 함수/메서드의 유효한 이름입니다. 테스트 클래스를 만드는 경우, 이름을 'Test' 또는 'Test_'로 시작해야 합니다.
+
+![image](https://github.com/user-attachments/assets/8ab01f1e-983e-4ded-bca2-68679c03f8fe)
+
+
+#### 3단계: 테스트 코드 작성(area.py)
+
+이제, 'area' 모듈을 Pytest로 테스트해야 한다고 가정해 보겠습니다. 우리는 나중에 테스트 목적으로 가져올 app.py 파일을 만들고 있습니다. 다음은 우리가 테스트해야 할 'area' 모듈입니다.
+
+~~~python
+'''area module'''
+ 
+def circle(radius):
+    return 3.14 * radius ** 2
+ 
+def square(side):
+    return side ** 2
+ 
+def rectangle(length, breadth):
+    return length * breadth
+ 
+def parallelogram(base, height):
+    return base * height
+ 
+def triangle(base, height):
+    return 1/2 * (base * height)
+~~~
+
+#### 4단계: 메인 테스트 파일(test_area.py) 작성
+이제 area.py 내부의 area 모듈을 테스트하기 위해 테스트 파일을 만들 것입니다. 이 예에서는 'test_area' 파일을 만들 것입니다. 이 이름은 설명적이고 area 모듈을 테스트하기 위한 테스트 파일이라는 것을 나타냅니다.
+
+그 다음에는 테스트 함수와 테스트 케이스를 작성하는 것으로 시작하겠습니다. 단위 테스트를 하려면 집합 테스트 클래스를 만들어 테스트를 그룹화하거나 테스트에 대해 다른 함수를 만들 수 있습니다. 이 경우 테스트 클래스를 만드는 것을 고려해 보겠습니다.
+
+~~~python
+import area
+ 
+'''test_area file'''
+ 
+class Test_Area:
+ 
+    def test_circle(self):
+        assert area.circle(14) == 615.44
+ 
+    def test_square(self):
+        assert area.square(4) == 16
+ 
+    def test_rectangle(self):
+        assert area.rectangle(6, 9) == 54
+ 
+    def test_parallelogram(self):
+        assert area.parallelogram(7, 5) == 35
+ 
+    def test_triangle(self):
+        assert area.triangle(12, 10) == 60
+~~~
+
+#### 5단계: 테스트 실행
+이제 이 테스트를 실행하기 위해 터미널에 'pytest' 명령을 입력합니다. 아래와 같이
+
+~~~
+pytest
+~~~
+
+- 출력
+
+![image](https://github.com/user-attachments/assets/dc10a2bf-517b-4f34-8795-cc6384ac1120)
+
+- 테스트 결과
+
+위의 테스트 파일에서 우리는 모듈의 각 함수에 대해 하나의 테스트 케이스만 추가했습니다. 필요에 따라 더 많은 테스트 케이스를 추가할 수 있습니다. 테스트 케이스가 복잡할수록 테스트의 완벽성이 높아집니다.
+
+#### 단위 테스트에서 테스트 케이스 실패
+
+이제 테스트 케이스에 실패했을 때 무슨 일이 일어나는지 살펴보겠습니다. area 모듈을 작성하는 area.py 를 테스트 케이스에 실패하도록 변경합니다. 'area' 모듈에서 circle 함수의 반환 문장을 '3.14 * radius ** 2'에서 '3.14 * radius'로 변경했습니다. 즉, '????r2'에서 '????r'로 변경했습니다. 이로 인해 이제 테스트 케이스에 실패하게 됩니다.
+
+
+~~~python
+'''area module'''
+ 
+def circle(radius):
+    return 3.14 * radius
+ 
+def square(side):
+    return side ** 2
+ 
+def rectangle(length, breadth):
+    return length * breadth
+ 
+def parallelogram(base, height):
+    return base * height
+ 
+def triangle(base, height):
+    return 1/2 * (base * height)
+~~~
+
+명령 프롬프트에서 다음 명령을 실행합니다.
+
+~~~
+pytest
+~~~
+
+- 출력 :
+
+![image](https://github.com/user-attachments/assets/2e745a35-03ef-433e-a6ab-d7204c7e6a06)
+
+테스트 결과
+
+위의 출력에서 ​​Pytest가 5개 항목, 즉 테스트 파일 'test_area'에서 정의한 5개 테스트 함수를 수집한 것을 볼 수 있습니다.그런 다음 테스트 파일 이름, 즉 'test_area.py'를 볼 수 있으며 그 뒤에 빨간색 'F'와 4개의 녹색 점이 있습니다.빨간색 'F'는 실패한 테스트를 의미합니다.다른 4개의 녹색 점은 4개의 테스트가 통과했음을 의미합니다.그 후 Pytest는 실패한 테스트, 즉 메서드 'test_circle'을 보여줍니다.그런 다음 어설션 오류를 보여주는 테스트 요약을 볼 수 있습니다.마지막으로 통과한 테스트 수와 실패한 테스트 수, 해당 테스트를 실행하는 데 걸린 시간을 볼 수 있습니다.
+
 [처음으로](#목차)
 ***
-## 파이썬 단위 테스트를 이용한 웹 크롤러 함수를 멋지게 모의하는 방법은?
+## 파이썬 단위 테스트에 Mock을 이용하여 웹 크롤러 함수를 멋지게 테스트하는 방법은?
+
+Prerequisite: Python | Unit Test Objects Patching
 
 [처음으로](#목차)
 ***
