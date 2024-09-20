@@ -15,7 +15,7 @@
    + [예제 2](#예제-2)
 - [자주 묻는 질문](#자주-묻는-질문)
 ***
-- [고급 사용자를 위한 Python Unittest](https://www.geeksforgeeks.org/typical-directory-structure-for-running-tests-using-unittest-in-python/?ref=oin_asr1)
+- [고급 사용자를 위한 Python Unittest](https://github.com/ohipark/btstack/wiki/%EA%B3%A0%EA%B8%89-%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC-%EC%9C%84%ED%95%9C-Python-Unittest)
 ***
 ## Python Unittest란 무엇인가요 ?
 Python Unittest는 코드의 기능을 보다 체계적이고 조직적으로 테스트하기 위한 도구 세트를 제공하는 내장 테스트 프레임워크입니다. Unittest 프레임워크를 사용하면 테스트 케이스, 픽스처, 스위트를 만들어 코드가 예상대로 작동하는지 확인할 수 있습니다. 이를 통해 입력, 출력, 에지 케이스와 같이 코드의 다양한 측면을 확인하는 클래스 내에서 테스트 메서드를 작성할 수 있습니다. 또한 테스트 검색을 지원하여 프로젝트 전체에서 테스트 실행을 자동화하기 쉽습니다.<br>
