@@ -768,156 +768,520 @@ OK
 [처음으로](#목차)
 ***
 ## assertIs() 함수
-~~~python
 
+파이썬의 assertIs()는 단위 테스트에서 첫 번째와 두 번째 입력 값이 같은 객체로 평가되는지 여부를 테스트하는 데 사용되는 단위 테스트 라이브러리 함수입니다. 이 함수는 세 개의 매개변수를 입력으로 사용하고 assert 조건에 따라 부울 값을 반환합니다. 두 입력이 모두 같은 객체로 평가되면 assertIs()는 true를 반환하고 그렇지 않으면 false를 반환합니다.
+
+- 구문: assertIs(firstValue, secondValue, message)
+
+- 매개변수 : assertIs()는 아래에 설명과 함께 나열된 세 개의 매개변수를 허용합니다.
+
+    + 함수에 의한 비교에 사용되는 모든 유형의 firstValue 변수
+    + secondValue : 함수에 의한 비교에 사용되는 모든 유형의 변수
+    + 메시지 : 테스트 케이스가 실패했을 때 표시되는 메시지인 문자열 문장입니다.
+
+아래에는 주어진 assert 함수에 대한 긍정적 및 부정적 테스트 사례를 설명하는 두 가지 다른 예가 나와 있습니다.
+
+#### 예제 1: 부정 테스트 케이스
+
+~~~python
+# unit test case 
+import unittest 
+  
+class DummyClass: 
+  x = 5
+  
+class TestMethods(unittest.TestCase): 
+    # test function to test object equality of two value 
+    def test_negative(self): 
+        firstValue = DummyClass() 
+        secondValue = DummyClass() 
+        # error message in case if test case got failed 
+        message = "First value & second value are not evaluated to same object !"
+        # assertIs() to check that if first & second evaluated to same object 
+        self.assertIs(firstValue, secondValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+F
+================================================= =====================
+FAIL: test_negative(__main__.TestStringMethods)
+Traceback (most recent call last):
+   File "p1.py", 15번째 줄, test_negative
+   self.assertNotIn(첫 번째 값, 두 번째 값, 메시지)
+AssertionError: <__main__.DummyClass 객체가 0x7f1d20251b70에 있습니다>
+<__main__.DummyClass 객체가 0x7f1d20251ba8에 없습니다> :
+ 첫 번째 값과 두 번째 값은 같은 객체로 평가되지 않습니다!
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+FAILED (failures=1)
 ~~~
 
-~~~python
+#### 예제 2: 긍정적 테스트 사례
 
+~~~python
+# unit test case 
+import unittest 
+  
+class DummyClass: 
+  x = 5
+  
+class TestMethods(unittest.TestCase): 
+    # test function to test object equality of two value 
+    def test_positive(self): 
+        firstValue = DummyClass() 
+        secondValue = firstValue 
+        # error message in case if test case got failed 
+        message = "First value and second value are not evaluated to same object !"
+        # assertIs() to check that if first & second evaluated to same object 
+        self.assertIs(firstValue, secondValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+OK
 ~~~
 
-
+참고 : https://docs.python.org/3/library/unittest.html
 
 [처음으로](#목차)
 ***
 ## assertIsNone() 함수
-~~~python
 
+파이썬의 assertIsNone ()은 단위 테스트에서 입력 값이 None 인지 아닌지 확인하는 데 사용되는 단위 테스트 라이브러리 함수입니다 . 이 함수는 두 개의 매개변수를 입력으로 받고 assert 조건에 따라 부울 값을 반환합니다. 입력 값이 None이면 assertIsNone ()은 true를 반환하고 그렇지 않으면 false를 반환합니다.
+
+- 구문: assertIsNone(testValue, message)
+
+- 매개변수: assertIsNone ()은 아래에 설명과 함께 나열된 두 개의 매개변수를 허용합니다.
+
+    + testValue : None과 같은지 확인하기 위한 입력 값으로 테스트 변수
+    + 메시지 : 테스트 케이스가 실패했을 때 표시되는 메시지인 문자열 문장입니다.
+
+아래에는 주어진 assert 함수에 대한 긍정적 및 부정적 테스트 사례를 설명하는 두 가지 다른 예가 나와 있습니다.
+
+#### 예제 1: 부정 테스트 케이스
+
+~~~python
+# unit test case 
+import unittest 
+  
+class TestMethods(unittest.TestCase): 
+    # test function  
+    def test_negative(self): 
+        firstValue = "geeks"
+        # error message in case if test case got failed 
+        message = "Test value is not none."
+        # assertIsNone() to check that if input value is none 
+        self.assertIsNone(firstValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+F
+================================================= =====================
+FAIL: test_negative(__main__.TestStringMethods)
+Traceback (most recent call last):
+   File "p1.py", 14번째 줄, test_negative
+   self.assertNotIn(첫 번째 값, 메시지)
+AssertionError: 'geeks'는 None이 아닙니다: 테스트 값이 none이 아닙니다.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+FAILED (failures=1)
 ~~~
 
-~~~python
+#### 예제 2: 긍정적 테스트 사례
 
+~~~python
+# unit test case 
+import unittest 
+  
+  
+class TestMethods(unittest.TestCase): 
+    # test function  
+    def test_positive(self): 
+        firstValue = None
+        # error message in case if test case got failed 
+        message = "Test value is not none."
+        # assertIsNone() to check that if input value is none 
+        self.assertIsNone(firstValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+OK
 ~~~
 
-
-
-[처음으로](#목차)
-***
-## assertIsNone() 함수
+참고 : https://docs.python.org/3/library/unittest.html
 
 [처음으로](#목차)
 ***
 ## assertIsNotNone() 함수
-~~~python
 
+파이썬의 assertIsNotNone ()은 단위 테스트에서 입력 값이 None이 아닌지 확인하는 데 사용되는 단위 테스트 라이브러리 함수입니다 . 이 함수는 두 개의 매개변수를 입력으로 사용하고 assert 조건에 따라 부울 값을 반환합니다. 입력 값이 None과 같지 않으면 assertIsNotNone ()은 true를 반환하고 그렇지 않으면 false를 반환합니다.
+
+- 구문: assertIsNotNone(testValue, message)
+
+- 매개변수: assertIsNotNone ()은 아래에 설명과 함께 나열된 두 개의 매개변수를 허용합니다.
+
+    + testValue : None과 같은지 확인하기 위한 입력 값으로 테스트 변수
+    + 메시지 : 테스트 케이스가 실패했을 때 표시되는 메시지인 문자열 문장입니다.
+
+아래에는 주어진 assert 함수에 대한 긍정적 및 부정적 테스트 사례를 설명하는 두 가지 다른 예가 나와 있습니다.
+
+#### 예제 1: 부정 테스트 케이스
+
+~~~python
+# unit test case 
+import unittest 
+  
+class TestMethods(unittest.TestCase): 
+    # test function  
+    def test_negative(self): 
+        firstValue = None
+        # error message in case if test case got failed 
+        message = "Test value is none."
+        # assertIsNotNone() to check that if input value is not none 
+        self.assertIsNotNone(firstValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+F
+================================================= =====================
+FAIL: test_negative(__main__.TestStringMethods)
+Traceback (most recent call last):
+   File "p1.py", 11번째 줄, test_negative
+   self.assertNotIn(첫 번째 값, 메시지)
+AssertionError: 예기치 않게 None: 테스트 값이 none입니다.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+FAILED (failures=1)
 ~~~
 
-~~~python
+#### 예제 2: 긍정적 테스트 사례
 
+~~~python
+# unit test case 
+import unittest 
+  
+class TestMethods(unittest.TestCase): 
+    # test function  
+    def test_positive(self): 
+        firstValue = "geeks"
+        # error message in case if test case got failed 
+        message = "Test value is  none."
+        # assertIsNotNone() to check that if input value is not none 
+        self.assertIsNotNone(firstValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+OK
 ~~~
 
-
+참고 : https://docs.python.org/3/library/unittest.html
 
 [처음으로](#목차)
 ***
 ## assertEqual() 함수
-~~~python
 
+파이썬의 assertEqual()은 두 값의 동일성을 확인하기 위해 단위 테스트에서 사용되는 단위 테스트 라이브러리 함수입니다. 이 함수는 세 개의 매개변수를 입력으로 받고 assert 조건에 따라 부울 값을 반환합니다. 두 입력 값이 같으면 assertEqual()은 true를 반환하고 그렇지 않으면 false를 반환합니다.
+
+- 구문: assertEqual(firstValue, secondValue, message)
+
+- 매개변수: assertEqual()은 아래에 설명과 함께 나열된 세 개의 매개변수를 허용합니다.
+
+    + 함수에 의한 비교에 사용되는 모든 유형의 firstValue 변수
+    + secondValue : 함수에 의한 비교에 사용되는 모든 유형의 변수
+    + 메시지 : 테스트 케이스가 실패했을 때 표시되는 메시지인 문자열 문장입니다.
+
+아래에는 주어진 assert 함수에 대한 긍정적 및 부정적 테스트 사례를 설명하는 두 가지 다른 예가 나와 있습니다.
+
+#### 예제 1: 부정 테스트 케이스
+
+~~~python
+# unit test case 
+import unittest 
+  
+class TestStringMethods(unittest.TestCase): 
+    # test function to test equality of two value 
+    def test_negative(self): 
+        firstValue = "geeks"
+        secondValue = "gfg"
+        # error message in case if test case got failed 
+        message = "First value and second value are not equal !"
+        # assertEqual() to check equality of first & second value 
+        self.assertEqual(firstValue, secondValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main() 
 ~~~
 
 - 출력
 ~~~
+F
+================================================= =====================
+FAIL: test_negative(__main__.TestStringMethods)
+Traceback (most recent call last):
+   File "p1.py", 12번째 줄, test_negative
+   self.assertNotIn(첫 번째 값, 두 번째 값, 메시지)
+AssertionError: 'geeks' != 'gfg'
+  - geeks
+  + gfg
+  : 첫 번째 값과 두 번째 값이 같지 않습니다!
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+FAILED (failures=1)
 ~~~
 
-~~~python
+#### 예제 2: 긍정적 테스트 사례
 
+~~~python
+# unit test case 
+import unittest 
+  
+class TestStringMethods(unittest.TestCase): 
+    # test function to test equality of two value 
+    def test_positive(self): 
+        firstValue = "geeks"
+        secondValue = "geeks"
+        # error message in case if test case got failed 
+        message = "First value and second value are not equal !"
+        # assertEqual() to check equality of first & second value 
+        self.assertEqual(firstValue, secondValue, message) 
+  
+if __name__ == '__main__': 
+    unittest.main() 
 ~~~
 
 - 출력
 ~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+OK
 ~~~
 
+참고 : https://docs.python.org/3/library/unittest.html
 
 
 [처음으로](#목차)
 ***
 ## assertIn() 함수
-~~~python
 
+파이썬의 assertIn()은 문자열이 other에 포함되어 있는지 여부를 확인하기 위해 단위 테스트에서 사용되는 단위 테스트 라이브러리 함수입니다. 이 함수는 세 개의 문자열 매개변수를 입력으로 받고 assert 조건에 따라 부울 값을 반환합니다. 키가 컨테이너 문자열에 포함되어 있으면 true를 반환하고 그렇지 않으면 false를 반환합니다.
+
+- 구문: assertIn(키, 컨테이너, 메시지)
+
+- 매개변수 : assertIn()은 아래에 설명과 함께 나열된 세 개의 매개변수를 허용합니다.
+
+    + 키 : 주어진 컨테이너에서 존재 여부가 확인되는 문자열
+    + 컨테이너 : 키 문자열이 검색되는 문자열
+    + 메시지 : 테스트 케이스가 실패했을 때 표시되는 메시지인 문자열 문장입니다.
+
+아래에는 주어진 assert 함수에 대한 긍정적 및 부정적 테스트 사례를 설명하는 두 가지 다른 예가 나와 있습니다.
+
+#### 예제 1: 부정 테스트 케이스
+
+~~~python
+# test suite 
+import unittest 
+  
+class TestStringMethods(unittest.TestCase): 
+    # test function to test whether key is present in container 
+    def test_negative(self): 
+        key = "gfg"
+        container = "geeksforgeeks"
+        # error message in case if test case got failed 
+        message = "key is not in container."
+        # assertIn() to check if key is in container 
+        self.assertIn(key, container, message) 
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+F
+================================================= =====================
+FAIL: test_negative(__main__.TestStringMethods)
+Traceback (most recent call last):
+   File "/home/e99e85838dde0c8ef29ab17fef478979.py", line 12, in test_negative
+   self.assertNotIn(key, container, message)
+AssertionError: 'geeksforgeeks'에서 'gfg'를 찾을 수 없습니다: 키가 컨테이너에 없습니다.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+FAILED (failures=1)
 ~~~
 
-~~~python
+#### 예제 2: 긍정적 테스트 사례
 
+~~~python
+# test suite 
+import unittest 
+  
+  
+class TestStringMethods(unittest.TestCase): 
+    # test function to test whether key is present in container 
+    def test_positive(self): 
+        key = "geeks"
+        container = "geeksforgeeks"
+        # error message in case if test case got failed 
+        message = "key is not in container."
+        # assertIn() to check if key is in container 
+        self.assertIn(key, container, message) 
+  
+  
+if __name__ == '__main__': 
+    unittest.main() 
 ~~~
 
 - 출력
 ~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+OK
 ~~~
 
-
+참고 : https://docs.python.org/3/library/unittest.html
 
 [처음으로](#목차)
 ***
 ## assertNotIsInstance() 함수
-~~~python
 
+파이썬의 assertNotIsInstance ()는 객체가 주어진 클래스의 인스턴스가 아닌지 확인하기 위해 단위 테스트에서 사용되는 단위 테스트 라이브러리 함수입니다. 이 함수는 세 개의 매개변수를 입력으로 받고 assert 조건에 따라 부울 값을 반환합니다. 객체가 주어진 클래스의 인스턴스가 아니면 true를 반환하고 그렇지 않으면 false를 반환합니다.
+
+- 구문: assertIsInstance(객체, 클래스 이름, 메시지)
+
+- 매개변수 : assertNotIsInstance ()는 아래에 설명과 함께 나열된 세 개의 매개변수를 허용합니다.
+
+    + object : 주어진 클래스의 인스턴스로 확인되는 객체
+    + className : 객체 인스턴스와 비교할 클래스 이름
+    + 메시지 : 테스트 케이스가 실패했을 때 표시되는 메시지인 문자열 문장입니다.
+
+아래에는 주어진 assert 함수에 대한 긍정적 및 부정적 테스트 사례를 설명하는 두 가지 다른 예가 나와 있습니다.
+
+#### 예제 1: 부정 테스트 케이스
+
+~~~python
+# test suite 
+import unittest 
+  
+# test class 
+class Myclass: 
+    x = 5
+  
+class TestClass(unittest.TestCase): 
+    # test function to test whether obj is instance of class 
+    def test_negative(self): 
+        objectName = Myclass() 
+        # error message in case if test case got failed 
+        message = "given object is  instance of Myclass."
+        # assertIsInstance() to check if obj is instance of class 
+        self.assertNotIsInstance(objectName, Myclass, message) 
+  
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+F
+================================================= =====================
+FAIL: test_negative(__main__.TestStringMethods)
+Traceback (most recent call last):
+   File "/home/e99e85838dde0c8ef29ab17fef478979.py", line 17, in test_negative
+   self.assertNotIn(key, container, message)
+AssertionError: <__main__.Myclass 객체 at 0x7fab0d3affd0>는 <class '__main__.Myclass'>의 인스턴스입니다. 주어진 객체는 Myclass의 인스턴스입니다.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+FAILED (failures=1)
 ~~~
 
-~~~python
+#### 예제 2: 긍정적 테스트 사례
 
+~~~python
+# test suite 
+import unittest 
+  
+# test class 
+class Myclass: 
+    x = 5
+  
+class Myclass2: 
+    x = 5
+      
+class TestClass(unittest.TestCase): 
+    # test function to test whether obj is instance of class 
+    def test_negative(self): 
+        objectName = Myclass() 
+        # error message in case if test case got failed 
+        message = "given object is instance of Myclass."
+        # assert function() to check if obj is instance of class 
+        self.assertNotIsInstance(objectName, Myclass2, message) 
+  
+  
+if __name__ == '__main__': 
+    unittest.main()
 ~~~
 
 - 출력
 ~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
 
+OK
 ~~~
 
-
+참고 : https://docs.python.org/3/library/unittest.html
 
 [처음으로](#목차)
 ***
 ## assertIsInstance() 함수
-~~~python
 
-~~~
-
-- 출력
-~~~
-
-~~~
+#### 예제 1: 부정 테스트 케이스
 
 ~~~python
 
@@ -928,6 +1292,22 @@ OK
 
 ~~~
 
+#### 예제 2: 긍정적 테스트 사례
+
+~~~python
+
+~~~
+
+- 출력
+~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
+
+OK
+~~~
+
+참고 : https://docs.python.org/3/library/unittest.html
 
 
 [처음으로](#목차)
@@ -956,14 +1336,8 @@ OK
 [처음으로](#목차)
 ***
 ## assertGreater() 함수
-~~~python
 
-~~~
-
-- 출력
-~~~
-
-~~~
+#### 예제 1: 부정 테스트 케이스
 
 ~~~python
 
@@ -974,19 +1348,29 @@ OK
 
 ~~~
 
+#### 예제 2: 긍정적 테스트 사례
+
+~~~python
+
+~~~
+
+- 출력
+~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
+
+OK
+~~~
+
+참고 : https://docs.python.org/3/library/unittest.html
 
 
 [처음으로](#목차)
 ***
 ## assertGreaterEqual() 함수
-~~~python
 
-~~~
-
-- 출력
-~~~
-
-~~~
+#### 예제 1: 부정 테스트 케이스
 
 ~~~python
 
@@ -997,19 +1381,29 @@ OK
 
 ~~~
 
+#### 예제 2: 긍정적 테스트 사례
+
+~~~python
+
+~~~
+
+- 출력
+~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
+
+OK
+~~~
+
+참고 : https://docs.python.org/3/library/unittest.html
 
 
 [처음으로](#목차)
 ***
 ## assertLess() 함수
-~~~python
 
-~~~
-
-- 출력
-~~~
-
-~~~
+#### 예제 1: 부정 테스트 케이스
 
 ~~~python
 
@@ -1020,19 +1414,29 @@ OK
 
 ~~~
 
+#### 예제 2: 긍정적 테스트 사례
+
+~~~python
+
+~~~
+
+- 출력
+~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
+
+OK
+~~~
+
+참고 : https://docs.python.org/3/library/unittest.html
 
 
 [처음으로](#목차)
 ***
 ## assertAlmostEqual() 함수
-~~~python
 
-~~~
-
-- 출력
-~~~
-
-~~~
+#### 예제 1: 부정 테스트 케이스
 
 ~~~python
 
@@ -1043,6 +1447,22 @@ OK
 
 ~~~
 
+#### 예제 2: 긍정적 테스트 사례
+
+~~~python
+
+~~~
+
+- 출력
+~~~
+.
+------------------------------------- -------
+Ran 1 test in 0.000s
+
+OK
+~~~
+
+참고 : https://docs.python.org/3/library/unittest.html
 
 
 [처음으로](#목차)
@@ -1063,3 +1483,161 @@ OK
 
 [처음으로](#목차)
 ***
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
