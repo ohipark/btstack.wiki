@@ -2186,7 +2186,9 @@ unittest에는 변수의 값, 유형 및 존재를 단언하는 많은 메서드
 | assertNotIn(a, b) | a not in b |
 | assertIsInstance(a, b) | isinstance(a, b) |
 | assertNotIsInstance(a, b) | not isinstance(a, b) |
+<!-- -->
 <br>
+<!-- -->
 |방법|설명|
 | :---: | :---: |
 |.a, b와 같음을 주장합니다.|a 와 같은지  확인합니다  . b표현식과 유사합니다  .a == b|
