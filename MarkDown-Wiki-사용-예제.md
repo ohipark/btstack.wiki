@@ -217,13 +217,16 @@ $$x = argmax_k((x_t-x_u+x_v)^T*x_m)/(||x_b-x_k+x_l||)$$
 ---
 
 ## [10단계] 코드 블록(Code Block) : 소스코드, 외부 인용자료 블록처리 등에 사용
+````
+``python
+py_vector = one_hot_encoding("파이",word2index)
+py_vector.dot(torch_vector)
+>>> 0.0
 ```
-\```python
-\py_vector = one_hot_encoding("파이",word2index)
-\py_vector.dot(torch_vector)
-\>>> 0.0
-\```
-```
+````
+
+강조 구간 내부에서 백텍을 (```)을 사용하려면 바깥쪽에 백텍은 4개(````)를 사용
+
 ```python
 py_vector = one_hot_encoding("파이",word2index)
 py_vector.dot(torch_vector)
