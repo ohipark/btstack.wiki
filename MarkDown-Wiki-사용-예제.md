@@ -23,6 +23,7 @@
 + [[10단계] 코드 블록(Code Block) : 소스코드, 외부 인용자료 블록처리 등에 사용](#10단계-코드-블록code-block--소스코드-외부-인용자료-블록처리-등에-사용)
 + [[11단계] 특수 기호나 심볼 사용하기](#11단계-특수-기호나-심볼-사용하기)  
 + [[12단계] 다이어그램 만들기](#12단계-다이어그램-만들기)  
++ [[13단계] 축소된 섹션을 사용하여 단락 구성하기](#13단계-축소된-섹션을-사용하여-단락-구성하기)  
 <!-- -->
 ---
 ## [0단계] 글자 입력하기 
@@ -244,7 +245,8 @@ py_vector.dot(torch_vector)
 |® | \&#174;| \&reg; | REGISTERED|  
 |♠| \&#9824;| \&spades;| SPADE |  
 |∑| \&#8721;| \&sum;| N-ary summation |  
-|⛄| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
+|⛄| \&#9924;| \&#x26C4;| SNOWMAN WITHOUT SNOW |  
+&#x2BC8;
 ```
 | Char | Number | Entity | Description |  
 |:---: | :---  | :---  |    :---    |   
@@ -253,6 +255,8 @@ py_vector.dot(torch_vector)
 |&spades;| \&#9824;| \&spades;| SPADE |  
 |&#8721;| \&#8721;| \&sum;| N-ary summation |  
 |&#9924;| \&#9924;| \&26C4;| SNOWMAN WITHOUT SNOW |  
+&#x2BC8;
+
 > + 특수문자나 심볼 코드는 [HTML Symbols](https://www.w3schools.com/html/html_symbols.asp) 참조
 
 <!-- -->
@@ -369,6 +373,61 @@ sequenceDiagram
     John->>Bob: How about you?
     Bob-->>John: Jolly good!
 ```
+<!-- -->
+[처음으로](#예제-시작하기)
+<!-- -->
+---
+## [13단계] 축소된 섹션을 사용하여 단락 구성하기
+`<details>` 태그를 사용하여 축소된 섹션을 만들어 Markdown을 간소화할 수 있습니다.  
+
+### 축소된 섹션 만들기
+
+사용자가 확장하도록 선택할 수 있는 축소된 섹션을 만들어 Markdown의 섹션을 일시적으로 가릴 수 있습니다. 예를 들어, 모든 사용자와 관련이 없거나 흥미롭지 않을 수 있는 이슈 주석에 기술 세부 정보를 포함하려는 경우 해당 세부 정보를 축소된 섹션에 넣을 수 있습니다.
+
+`<details>` 블록 내의 Markdown은 사용자가  &#x2BC8;아이콘을 클릭하여 세부 정보를 확장하기 전까지는 접혀 있습니다.
+
+`<details>` 블록 내에서 `<summary>` 태그를 사용하여 판독기 내에 무엇이 있는지 알 수 있습니다. 레이블은  &#x2BC8;아이콘의 오른쪽에 표시됩니다.
+
+````
+<details>
+
+<summary>Tips for collapsed sections</summary>
+
+### You can add a header
+
+You can add text within a collapsed section. 
+
+You can add an image or a code block, too.
+
+```ruby
+   puts "Hello World"
+```
+</details>
+````
+<details>
+
+<summary>Tips for collapsed sections</summary>
+
+### You can add a header
+
+You can add text within a collapsed section. 
+
+You can add an image or a code block, too.
+
+```ruby
+   puts "Hello World"
+```
+</details>
+<br>
+<br>
+
+`<summary>` 레이블 내 Markdown은 기본적으로 축소됩니다.
+GitHub에 렌더링된 이 페이지 위의 Markdown 스크린샷으로, 오른쪽 화살표와 "축소된 섹션에 대한 팁" 머리글을 보여 줍니다.
+
+사용자가  아이콘을 클릭하면 세부 정보가 확장됩니다.
+
+GitHub에 렌더링된 이 페이지 위의 Markdown 스크린샷으로, 축소된 섹션에 머리글, 텍스트 문장, 이미지 및 코드 블록이 포함될 수 있음을 나타냅니다.
+
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
