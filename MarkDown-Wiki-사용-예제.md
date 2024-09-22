@@ -101,6 +101,32 @@ function test() {
 }
 ```
 
+#### 특정 언어의 구문을 강조해서 표시하기
+선택적 언어 식별자를 추가하여 강조된 코드 블록에서 구문을 강조하도록 설정할 수 있습니다.
+
+강조 표시된 구문은 쉽게 읽을 수 있도록 소스 코드의 색과 스타일을 변경합니다.
+
+예를 들어 구문에서 Ruby 코드를 강조 표시하려면 다음을 수행합니다.
+````
+```ruby
+require 'redcarpet'
+markdown = Redcarpet.new("Hello World!")
+puts markdown.to_html
+```
+````
+그러면 구문이 강조 표시된 코드 블록이 표시됩니다.
+
+```ruby
+require 'redcarpet'
+markdown = Redcarpet.new("Hello World!")
+puts markdown.to_html
+```
+
+GitHub에 표시된 Ruby 코드의 세 줄 스크린샷입니다. 코드의 요소는 스캔하기 쉽도록 보라색, 파란색, 빨간색 유형으로 표시됩니다.
+
+[Linguist](https://github.com/github-linguist/linguist)를 사용하여 언어 검색을 수행하고 구문 강조를 위해 [타사 문법](https://github.com/github-linguist/linguist/blob/master/vendor/README.md)을 선택합니다. [언어 YAML 파일](https://github.com/github-linguist/linguist/blob/master/lib/linguist/languages.yml)에서 유효한 키워드를 확인할 수 있습니다.
+
+
 [처음으로](#예제-시작하기)
 <!-- -->
 ---
@@ -236,16 +262,17 @@ py_vector.dot(torch_vector)
 ```
 ````
 
-강조 구간 내부에서 백텍을 (```)을 사용하려면 바깥쪽에 백텍은 4개(````)를 사용
+강조 구간 내부에서 백텍을 (` ``` `)을 사용하려면 바깥쪽에 백텍은 4개(` ```` `)를 사용
 
 ```python
 py_vector = one_hot_encoding("파이",word2index)
 py_vector.dot(torch_vector)
 >>> 0.0
 ```
-> + \```뒤에 python이라고 쓰면 python 언어 스타일에 맞게 구문이 강조된다.
+> + ` ``` `뒤에 python이라고 쓰면 python 언어 스타일에 맞게 구문이 강조된다.
 > + 보통 강조하고 싶은 프로그래밍 언어를 그대로 쓰면 된다.
 > + ex) bash, cpp, dockerfile, markdown, yml, html, http, json, r, ruby, xml, sql … 등
+
 <!-- -->
 [처음으로](#예제-시작하기)
 <!-- -->
