@@ -6,8 +6,10 @@
 * [https://www.mediawiki.org/wiki/Help:Links#External_links MediaWiki Help:Links]<br/>
 * [https://www.mediawiki.org/wiki/Help:Tables MediaWiki Help:Tables]<br/>
 * [https://commons.wikimedia.org/wiki/Template:MediaWiki_screenshot MediaWiki screenshot]<br/>
+* [https://www.mediawiki.org/wiki/Help:Images MediaWiki Help:Images]<br/>
 
 ----
+[https://www.mediawiki.org/wiki/File:Astronotus_ocellatus.jpg testimage]<br/>
 
 == 1. Table 예제 ==
 ==== 1.1. 테이블 만들기 따라하기 ====
@@ -86,6 +88,10 @@
 |10
 |7.00
 |-
+|}
+----
+<!-- -->
+
 ----
 
 == 2. Image 예제 ==
