@@ -9,7 +9,7 @@
 * [https://www.mediawiki.org/wiki/Help:Images MediaWiki Help:Images]<br/>
 
 ----
-[https://www.mediawiki.org/wiki/File:Astronotus_ocellatus.jpg testimage]<br/>
+[https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Astronotus_ocellatus.jpg/800px-Astronotus_ocellatus.jpg testimage]<br/>
 
 == 1. Table 예제 ==
 ==== 1.1. 테이블 만들기 따라하기 ====
