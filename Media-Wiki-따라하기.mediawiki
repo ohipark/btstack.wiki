@@ -1,0 +1,93 @@
+----
+
+== 참고자료 ==
+
+* [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki Help:Formatting]<br/>
+* [https://www.mediawiki.org/wiki/Help:Links#External_links MediaWiki Help:Links]<br/>
+* [https://www.mediawiki.org/wiki/Help:Tables MediaWiki Help:Tables]<br/>
+* [https://commons.wikimedia.org/wiki/Template:MediaWiki_screenshot MediaWiki screenshot]<br/>
+
+----
+
+== 1. Table 예제 ==
+==== 1.1. 테이블 만들기 따라하기 ====
+```
+{| class="wikitable" style="margin:auto"
+|+ Caption text
+|-
+! Header text !! Header text !! Header text
+|-
+| Example || Example || Example
+|-
+| Example || Example || Example
+|-
+| Example || Example || Example
+|}
+```
+==== 1.2. 테이블 제목 및 헤드 정보 구분해서  작성하기 ====
+{| class="wikitable" style="margin:auto"
+|+ Caption text
+|-
+! Header text !! Header text !! Header text
+|-
+| Example || Example || Example
+|-
+| Example || Example || Example
+|-
+| Example || Example || Example
+|}
+----
+==== 1.3. 테이블 칸 내에서 문장의 줄 바꾸기 ====
+```
+{| class="wikitable" style="margin:auto"
+{|
+|Orange
+|Apple
+|-
+|Bread
+|Pie
+|-
+|Butter
+|Ice<br/>cream
+|}
+```
+{|
+|Orange||Apple
+|-
+|Bread||Pie
+|-
+|Butter||Ice<br/>cream
+|}
+----
+==== 1.4. 테이블 정렬하기 ====
+```
+{| class="wikitable" style="margin:auto"
+{|
+! style="text-align:left;"| Item !! style="text-align:center;" | Amount !!! style="text-align:right;" | Cost
+|-
+|Orange||10||7.00
+|-
+|Bread||4|||3.00
+|-
+|Butter||1||5.00
+|-
+!Total|
+|
+|15.00
+|}
+```
+{| class="wikitable" style="margin:auto"
+{|
+! style="text-align:left;"| Item 
+! style="text-align:center;" | Amount 
+! style="text-align:right;" | Cost
+|-
+|Orange
+|10
+|7.00
+|-
+----
+
+== 2. Image 예제 ==
+
+![image](https://github.com/user-attachments/assets/92f12955-64aa-4a8c-acf3-75cd5de2aaa3)
