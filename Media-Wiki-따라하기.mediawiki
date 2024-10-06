@@ -9,8 +9,6 @@
 * [https://www.mediawiki.org/wiki/Help:Images MediaWiki Help:Images]<br/>
 
 ----
-[https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Astronotus_ocellatus.jpg/800px-Astronotus_ocellatus.jpg 예제1 그림으로 보기]<br/>
-
 == 1. Table 예제 ==
 ==== 1.1. 테이블 만들기 따라하기 ====
 ```
@@ -78,22 +76,10 @@
 |15.00
 |}
 ```
-{| class="wikitable" style="margin:auto"
-{|
-! style="text-align:left;"| Item 
-! style="text-align:center;" | Amount 
-! style="text-align:right;" | Cost
-|-
-|Orange
-|10
-|7.00
-|-
-|}
 ----
-<!-- -->
-
-----
-
 == 2. Image 예제 ==
-
-![image](https://github.com/user-attachments/assets/92f12955-64aa-4a8c-acf3-75cd5de2aaa3)
+```
+[https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Astronotus_ocellatus.jpg/800px-Astronotus_ocellatus.jpg 예제1 그림으로 보기]<br/>
+```
+[https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Astronotus_ocellatus.jpg/800px-Astronotus_ocellatus.jpg 예제1 그림으로 보기]<br/>
+---
