@@ -40,23 +40,29 @@
 ==== 1.3. 테이블 칸 내에서 문장의 줄 바꾸기 ====
 ```
 {| class="wikitable" style="margin:auto"
-{|
-|Orange
+!rowspan"2"|Orange
 |Apple
-|-
-|Bread
 |Pie
 |-
+|Pie
+|Pie2
+|-
 |Butter
+|Butter2
 |Ice<br/>cream
 |}
 ```
 {|
-|Orange||Apple
+!rowspan"2"|Orange
+|Apple
+|Pie
 |-
-|Bread||Pie
+|Pie
+|Pie2
 |-
-|Butter||Ice<br/>cream
+|Butter
+|Butter2
+|Ice<br/>cream
 |}
 ----
 ==== 1.4. 테이블 정렬하기 ====
