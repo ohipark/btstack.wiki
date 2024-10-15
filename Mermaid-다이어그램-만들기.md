@@ -36,6 +36,18 @@ stateDiagram-v2
     p8 : 강사 시작 페이지
     p2 --> p9 : 로그인 성공
     p9 : 관리자 시작 페이지
+    state join_state <<join>>
+    p7 --> join_state
+    p8 --> join_state : Community Menu
+    p9 --> join_state
+    join_state --> p15
+    p15 : 최신 뉴스
+    join_state --> p16
+    p16 : 공지사항
+    join_state --> p17
+    p17 : 자료실
+    join_state --> p18
+    p18 : Q&A
 ```
 ````
 
@@ -73,6 +85,18 @@ stateDiagram-v2
     p8 : 강사 시작 페이지
     p2 --> p9 : 로그인 성공
     p9 : 관리자 시작 페이지
+    state join_state <<join>>
+    p7 --> join_state
+    p8 --> join_state : Community Menu
+    p9 --> join_state
+    join_state --> p15
+    p15 : 최신 뉴스
+    join_state --> p16
+    p16 : 공지사항
+    join_state --> p17
+    p17 : 자료실
+    join_state --> p18
+    p18 : Q&A
 ```
 
 ***
