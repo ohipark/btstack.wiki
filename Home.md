@@ -8,3 +8,4 @@
 + [부트스트립 bootstrip 공부하기](https://github.com/ohipark/btstack/wiki/%EB%B6%80%ED%8A%B8%EC%8A%A4%ED%8A%B8%EB%A6%BD-bootstrip-%EA%B3%B5%EB%B6%80%ED%95%98%EA%B8%B0)
 + [eGv‐공통‐일반로그인v4.2.1](https://github.com/ohipark/btstack/wiki/eGv%E2%80%90%EA%B3%B5%ED%86%B5%E2%80%90%EC%9D%BC%EB%B0%98%EB%A1%9C%EA%B7%B8%EC%9D%B8v4.2.1)
 + [Mermaid 다이그램 만들기](https://github.com/ohipark/btstack/wiki/Mermaid-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0)
++ [명언명귀](https://github.com/ohipark/btstack/wiki/%EB%AA%85%EC%96%B8%EB%AA%85%EA%B7%80)
