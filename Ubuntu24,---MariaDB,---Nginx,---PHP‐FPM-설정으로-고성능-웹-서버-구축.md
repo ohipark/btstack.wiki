@@ -5,7 +5,20 @@
 + [How To Install Linux, Nginx, MariaDB, PHP (LEMP stack) on Debian 10](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mariadb-php-lemp-stack-on-debian-10)
 ***
 ## 0. 설치 준비/환경
-+ 우분투 24.
+### 0.1 우분투 24.04 VM 생성
+```
+ubuntu-24.04.1-live-server-amd64.iso
+- minimum server로 설치
+- user : mcq / mcq***
+```
+### 0.2 최초 로그인 후 최소 패키지 설치
+```
+$ sudo apt-get update
+$ sudo apt-get install iputils-ping
+$ sudo apt-get install net-tools
+$ sudo apt-get install vim
+$ sudo apt install vi
+```
 ***
 ## 1. Nginx / Maria DB 설치 및 기본 설정
 Nginx를 설치하고 기본적인 설정을 하는 것부터 시작하겠습니다. 여기서는 Ubuntu 기반 시스템을 예로 사용한다.  
