@@ -147,8 +147,8 @@ sudo apt install php-fpm php-mysql
 
 ### 2.2 PHP-FPM 설정 파일 확인
 PHP-FPM의 주요 설정 파일은 다음 위치에 있음  
-+ /etc/php/7.4/fpm/php.ini: PHP 전역 설정 파일 (버전 번호는 설치된 PHP 버전에 따라 다를 수 있음)  
-+ /etc/php/7.4/fpm/pool.d/www.conf: PHP-FPM 풀 설정 파일  
++ /etc/php/8.3/fpm/php.ini: PHP 전역 설정 파일 (버전 번호는 설치된 PHP 버전에 따라 다를 수 있음)  
++ /etc/php/8.3/fpm/pool.d/www.conf: PHP-FPM 풀 설정 파일  
 `www.conf` 파일에서 PHP-FPM 프로세스의 수, 사용자 및 그룹, 소켓 위치 등을 설정할 수 있음  
 
 ### 2.3 Nginx와 PHP-FPM 연동
@@ -169,7 +169,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
         fastcgi_index index.php;
         include fastcgi_params;
     }
@@ -185,7 +185,7 @@ server {
 ```
 sudo nginx -t
 sudo systemctl restart nginx
-sudo systemctl restart php7.4-fpm
+sudo systemctl restart php8.3-fpm
 ```
 
 ### 2.5 PHP 작동 확인
