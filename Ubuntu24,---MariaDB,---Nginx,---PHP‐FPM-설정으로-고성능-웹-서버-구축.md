@@ -112,7 +112,24 @@ Reloading privilege tables..
 ```
 mysql -e "SHOW DATABASES;" -p
 ```
+
+### 1.6 Maria DB 시험 
+```
+$ sudo mariadb
+
+MariaDB [(none)]> CREATE DATABASE example_database;
+MariaDB [(none)]> GRANT ALL ON example_database.* TO 'test'@'localhost' IDENTIFIED BY 'test123' WITH GRANT OPTION;
+MariaDB [(none)]> FLUSH PRIVILEGES;
+MariaDB [(none)]> exit
+
+$ mariadb -u test -p
+Enter password: test123
+
+MariaDB [(none)]> SHOW DATABASES;
+MariaDB [(none)]> exit
+```
 이제 기본적인 Nginx 및 MariaDB 설치와 설정이 완료되었으며, 다음 단계에서는 PHP-FPM을 설치하고 Nginx와 연동  
+
 ***
 ## 2. PHP-FPM 설치 및 설정
 PHP-FPM(FastCGI Process Manager)은 PHP 스크립트를 효율적으로 처리하기 위한 FastCGI 구현체임  
