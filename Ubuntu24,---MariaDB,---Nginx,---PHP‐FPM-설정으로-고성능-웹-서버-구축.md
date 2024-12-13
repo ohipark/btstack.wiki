@@ -28,6 +28,7 @@ Nginx를 설치하고 기본적인 설정을 하는 것부터 시작하겠습니
 ```
 sudo apt update
 sudo apt install nginx
+sudo apt install apt-utils nginx-common fcgiwrap nginx-doc ssl-cert 
 ```
 설치가 완료되면 다음 명령어로 Nginx 서비스를 시작하고 부팅 시 자동으로 실행되도록 설정
 ```
