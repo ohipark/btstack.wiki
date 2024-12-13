@@ -199,6 +199,49 @@ phpinfo();
 ```
 웹 브라우저에서 `http://your_server_ip/info.php`에 접속하여 PHP 정보 페이지가 표시되는지 확인함(_**확인 후에는 보안을 위해 이 파일을 삭제해야 함**_)
 
+### 2.6 PHP + MariaDB 연동 확인
+```
+$ mariadb -u test -p
+Enter password: test123
+
+MariaDB [(none)]> CREATE TABLE example_database.todo_list (
+	item_id INT AUTO_INCREMENT,
+	content VARCHAR(255),
+	PRIMARY KEY(item_id)
+);
+
+MariaDB [(none)]> INSERT INTO example_database.todo_list (content) VALUES ("My first important item");
+MariaDB [(none)]> INSERT INTO example_database.todo_list (content) VALUES ("My second important ite");
+MariaDB [(none)]> INSERT INTO example_database.todo_list (content) VALUES ("My third important item");
+MariaDB [(none)]> INSERT INTO example_database.todo_list (content) VALUES ("and this one more thing");
+
+MariaDB [(none)]> SELECT * FROM example_database.todo_list;
+
+```
+```
+nano /var/www/your_domain/todo_list.php
+
+<?php
+$user = "test";
+$password = "test123";
+$database = "example_database";
+$table = "todo_list";
+
+try {
+  $db = new PDO("mysql:host=localhost;dbname=$database", $user, $password);
+  echo "<h2>TODO</h2><ol>"; 
+  foreach($db->query("SELECT content FROM $table") as $row) {
+    echo "<li>" . $row['content'] . "</li>";
+  }
+  echo "</ol>";
+} catch (PDOException $e) {
+    print "Error!: " . $e->getMessage() . "<br/>";
+    die();
+}
+?>
+
+http://192.168.10.77/todo_list.php
+```
 ***
 ## 3. Nginx 성능 최적화
 Nginx의 성능을 최적화하는 것은 웹 서버의 전반적인 성능 향상에 큰 영향을 미치므로, 여기서는 Nginx의 주요 성능 최적화 기법들을 검토함
