@@ -328,7 +328,7 @@ PHP-FPM(FastCGI Process Manager)의 성능을 최적화하는 것은 동적 콘�
 
 ### 4.1 프로세스 관리 최적화
 PHP-FPM의 프로세스 관리 설정을 최적화하여 서버 리소스를 효율적으로 사용할 수 있음   
-`/etc/php/7.4/fpm/pool.d/www.conf` 파일(PHP 버전에 따라 경로가 다를 수 있음)을 열어 다음 설정을 확인하고 수정함
+`/etc/php/8.3/fpm/pool.d/www.conf` 파일(PHP 버전에 따라 경로가 다를 수 있음)을 열어 다음 설정을 확인하고 수정함
 ```
 pm = dynamic
 pm.max_children = 50
@@ -355,7 +355,7 @@ pm.max_requests = 500
 
 ### 4.2 OpCache 설정 최적화
 OpCache는 PHP 스크립트를 컴파일된 상태로 메모리에 저장하여 실행 속도를 높임.  
-`/etc/php/7.4/fpm/php.ini` 파일에서 다음 설정을 확인하고 수정해야 함
+`/etc/php/8.3/fpm/php.ini` 파일에서 다음 설정을 확인하고 수정해야 함
 ```
 opcache.enable=1
 opcache.memory_consumption=128
@@ -375,7 +375,7 @@ opcache.enable_cli=1
 
 ### 4.3 PHP 메모리 제한 조정
 PHP 스크립트가 사용할 수 있는 최대 메모리 양을 조정  
-`/etc/php/7.4/fpm/php.ini` 파일에서 다음 설정을 수정  
+`/etc/php/8.3/fpm/php.ini` 파일에서 다음 설정을 수정  
 ```
 memory_limit = 256M
 ```
@@ -427,8 +427,8 @@ catch_workers_output = yes
 ### 4.9 설정 적용 및 테스트
 모든 설정을 변경한 후에는 PHP-FPM 서비스를 재시작하고 설정이 제대로 적용되었는지 확인해야 함
 ```
-sudo systemctl restart php7.4-fpm
-sudo systemctl status php7.4-fpm
+sudo systemctl restart php8.3-fpm
+sudo systemctl status php8.3-fpm
 ```
 또한, PHP 정보 페이지를 통해 변경된 설정이 적용되었는지 확인할 수 있음
 ```
@@ -480,7 +480,7 @@ location /status {
     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     fastcgi_index index.php;
     include fastcgi_params;
-    fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+    fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
 }
 ```
 이 설정은 로컬호스트에서만 접근 가능한 PHP-FPM 상태 페이지를 생성함  
