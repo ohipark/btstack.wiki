@@ -7,8 +7,9 @@
 ## 0. 설치 준비/환경
 + 우분투 24.
 ***
-## 1. Nginx 설치 및 기본 설정
+## 1. Nginx / Maria DB 설치 및 기본 설정
 Nginx를 설치하고 기본적인 설정을 하는 것부터 시작하겠습니다. 여기서는 Ubuntu 기반 시스템을 예로 사용한다.  
+
 ### 1.1 Nginx 설치
 먼저 터미널을 열고 다음 명령어를 실행하여 Nginx를 설치
 ```
@@ -56,7 +57,48 @@ server {
 sudo nginx -t
 sudo systemctl restart nginx
 ```
-이제 기본적인 Nginx 설치와 설정이 완료되었으며, 다음 단계에서는 PHP-FPM을 설치하고 Nginx와 연동  
+
+### 1.5 Maria DB 설치
+```
+apt install mariadb-server mariadb-client
+```
+```
+systemctl start mariadb
+systemctl enable mariadb
+systemctl status mariadb
+```
+```
+systemctl status mariadb
+```
+```
+mysql_secure_installation
+```
+```
+NOTE: RUNNING ALL PARTS OF THIS SCRIPT IS RECOMMENDED FOR ALL MariaDB
+      SERVERS IN PRODUCTION USE!  PLEASE READ EACH STEP CAREFULLY!
+
+In order to log into MariaDB to secure it, we'll need the current
+password for the root user.  If you've just installed MariaDB, and
+you haven't set the root password yet, the password will be blank,
+so you should just press enter here.
+
+Enter current password for root (enter for none):
+OK, successfully used password, moving on...
+
+Setting the root password ensures that nobody can log into the MariaDB
+root user without the proper authorisation.
+
+Set root password? [Y/n] y
+New password:
+Re-enter new password:
+Password updated successfully!
+Reloading privilege tables..
+ ... Success!
+```
+```
+mysql -e "SHOW DATABASES;" -p
+```
+이제 기본적인 Nginx 및 MariaDB 설치와 설정이 완료되었으며, 다음 단계에서는 PHP-FPM을 설치하고 Nginx와 연동  
 ***
 ## 2. PHP-FPM 설치 및 설정
 PHP-FPM(FastCGI Process Manager)은 PHP 스크립트를 효율적으로 처리하기 위한 FastCGI 구현체임  
