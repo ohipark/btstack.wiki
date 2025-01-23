@@ -70,6 +70,8 @@ server {
 ```
 sudo nginx -t
 sudo systemctl restart nginx
+
+http://192.168.10.77/
 ```
 
 ### 1.5 Maria DB 설치
@@ -511,7 +513,7 @@ server {
 이 설정은 PHP 스크립트의 출력을 캐시하여 반복적인 요청에 대한 응답 시간을 크게 줄일 수 있음..  
 
 ### 5.2 PHP-FPM 상태 모니터링
-PHP-FPM의 상태를 모니터링할 수 있는 페이지를 설정하고, www.conf 파일에 다음 설정을 추가함  
+PHP-FPM의 상태를 모니터링할 수 있는 페이지를 설정하고, /etc/php/8.3/fpm/pool.d/www.conf 파일에 다음 설정을 추가함  
 ```
 pm.status_path = /status
 ```
