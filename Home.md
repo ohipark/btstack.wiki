@@ -1,3 +1,4 @@
++ [예제중심으로 Gemini API 배우기](https://github.com/ohipark/btstack/wiki/%EC%98%88%EC%A0%9C-%EC%A4%91%EC%8B%AC%EC%9D%98-Gemini-API-%EC%82%AC%EC%9A%A9%EB%B2%95)
 + [Ubuntu24 + MariaDB + Nginx + PHP-FPM 설정으로 고성능 웹 서버 구축](https://github.com/ohipark/btstack/wiki/Ubuntu24,---MariaDB,---Nginx,---PHP%E2%80%90FPM-%EC%84%A4%EC%A0%95%EC%9C%BC%EB%A1%9C-%EA%B3%A0%EC%84%B1%EB%8A%A5-%EC%9B%B9-%EC%84%9C%EB%B2%84-%EA%B5%AC%EC%B6%95)
 + [MarkDown Wiki 사용 예제](https://github.com/ohipark/btstack/wiki/MarkDown-Wiki-%EC%82%AC%EC%9A%A9-%EC%98%88%EC%A0%9C)
 + [HTML CSS 웹 코딩 독학하기](https://github.com/ohipark/btstack/wiki/HTML-CSS-%EC%9B%B9-%EC%BD%94%EB%94%A9-%EB%8F%85%ED%95%99%ED%95%98%EA%B8%B0)
