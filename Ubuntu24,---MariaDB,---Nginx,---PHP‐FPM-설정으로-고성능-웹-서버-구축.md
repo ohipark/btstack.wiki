@@ -156,8 +156,9 @@ PHP-FPM의 주요 설정 파일은 다음 위치에 있음
 ### 2.3 Nginx와 PHP-FPM 연동
 Nginx가 PHP 파일을 처리할 수 있도록 설정을 변경  
 `/etc/nginx/sites-available/default` 파일을 열어 다음과 같이 수정  
-```
+
 #### 2.3.1 Nginx와 PHP-FPM 연동 방식 #1
+```
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -190,6 +191,7 @@ listen = /run/php/php8.3-fpm.sock
 ```
 
 #### 2.3.2 Nginx와 PHP-FPM 연동 방식 #2
+```
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
