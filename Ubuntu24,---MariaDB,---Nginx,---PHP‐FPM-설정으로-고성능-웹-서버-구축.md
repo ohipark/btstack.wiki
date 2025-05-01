@@ -157,6 +157,7 @@ PHP-FPM의 주요 설정 파일은 다음 위치에 있음
 Nginx가 PHP 파일을 처리할 수 있도록 설정을 변경  
 `/etc/nginx/sites-available/default` 파일을 열어 다음과 같이 수정  
 ```
+#### 2.3.1 Nginx와 PHP-FPM 연동 방식 #1
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -182,6 +183,43 @@ server {
 + `index` 지시자에 `index.php`를 추가하여 PHP 파일도 인덱스 파일로 사용할 수 있게 함  
 + `location ~ \.php$` 블록은 .php로 끝나는 모든 요청을 PHP-FPM으로 전달함  
 + `fastcgi_pass` 지시자는 PHP-FPM 소켓의 위치를 지정합니다. 설치된 PHP 버전에 따라 소켓 경로가 다를 수 있으므로 주의해야 함  
++ `/etc/php/8.3/fpm/pool.d/www.conf` 파일에서 
+```
+listen = /run/php/php8.3-fpm.sock
+;listen = 127.0.0.1:9000
+```
+
+#### 2.3.2 Nginx와 PHP-FPM 연동 방식 #2
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    root /var/www/html;
+    index index.php index.html index.htm index.nginx-debian.html;
+
+    server_name _;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass   127.0.0.1:9000;
+        fastcgi_index index.php;
+        fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+}
+```
+이 설정에서 주목할 점은 다음과 같음  
++ `index` 지시자에 `index.php`를 추가하여 PHP 파일도 인덱스 파일로 사용할 수 있게 함  
++ `location ~ \.php$` 블록은 .php로 끝나는 모든 요청을 PHP-FPM으로 전달함  
++ `fastcgi_pass` 지시자는 PHP-FPM 소켓의 IP 및 Port를 지정
++ `/etc/php/8.3/fpm/pool.d/www.conf` 파일에서 
+```
+;listen = /run/php/php7.4-fpm.sock
+listen = 127.0.0.1:9000
+```
 
 ### 2.4 설정 테스트 및 서비스 재시작
 설정을 변경한 후에는 Nginx 설정을 테스트하고 서비스를 재시작  
